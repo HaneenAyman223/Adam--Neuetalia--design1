@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kategorieseite · Adam Neuetalia</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.nl{background:linear-gradient(#B8336A,#B8336A) left bottom/0 2px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1),color .25s}.nl:hover{background-size:100% 2px}[dir=rtl] .nl{background-position:right bottom}
+.badge{animation:pop .5s cubic-bezier(.2,.7,.2,1) .6s both}@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.ib{transition:transform .25s}.ib:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.card{transition:transform .25s ease}
+.card:hover{transform:translateY(-4px)}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+.kb{animation:kb 2s cubic-bezier(.2,.7,.2,1) both}.float{animation:float 5s ease-in-out infinite}.marq{animation:marq 38s linear infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}.fade{animation:fadein .45s ease both}
+.zoomwrap{overflow:hidden}.zoomwrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoomwrap:hover img,.card:hover .zoomwrap img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:translateX(-5px)}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);animation:shine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+.ic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.chip:hover .ic{transform:scale(1.1) rotate(-6deg)}button{transition:background-color .25s,color .25s,border-color .25s,transform .15s}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.dcnav{position:fixed;left:16px;bottom:16px;z-index:9999;font-family:Inter,system-ui,sans-serif;font-size:13px}
+.dcnav summary{list-style:none;cursor:pointer;background:#1E1B1D;color:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.dcnav summary::-webkit-details-marker{display:none}
+.dcnav div{margin-bottom:8px;background:#fff;border:1px solid #ECE8E7;border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+.dcnav a{padding:9px 12px;border-radius:10px;color:#1E1B1D;text-decoration:none}.dcnav a:hover{background:#F9E4EC;color:#8A2752}
+.dcnav details[open] summary{background:#B8336A}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="dcnav" aria-label="Design-Seiten"><details><summary>Seiten ▾</summary><div><a href="index.html">Startseite (DE)</a><a href="ar.html">الرئيسية (AR)</a><a href="mobile.html">Startseite mobil</a><a href="collection.html" style="font-weight:600">Kategorie</a><a href="product.html">Produkt + Personalisierung</a><a href="cart.html">Warenkorb</a><a href="checkout.html">Kasse</a><a href="confirmation.html">Bestätigung</a><a href="login.html">Anmelden</a><a href="account.html">Mein Konto</a><a href="404.html">404</a></div></details></nav>
+<template id="dc-tpl-Footer">
+<footer dir="{{dir}}" style="width: 100%; background: #000000; color: #D9D4D6; font-family: {{font}}; font-size: 14px">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 18px">
+      <img src="assets/logo.png" alt="Adam Neuetalia – Floristik &amp; Geschenke" style="width: 100%; max-width: 420px; height: auto">
+      <p style="margin: 0; line-height: 1.6; max-width: 380px; color: #B7B0B3">{{about}}</p>
+      <div style="display: flex; gap: 10px">
+        <a href="https://instagram.com" aria-label="Instagram" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>
+        </a>
+        <a href="https://facebook.com" aria-label="Facebook" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"></path></svg>
+        </a>
+        <a href="https://tiktok.com" aria-label="TikTok" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5 5"></path></svg>
+        </a>
+      </div>
+    </div>
+    <sc-for list="{{cols}}" as="col" hint-placeholder-count="3">
+      <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px">
+        <div style="color: #FFFFFF; font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{col.title}}</div>
+        <sc-for list="{{col.links}}" as="l" hint-placeholder-count="4">
+          <a href="{{l.href}}" style="color: #B7B0B3; text-decoration: none">{{l.label}}</a>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 22px 32px 32px; border-top: 1px solid #262224; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; color: #8F878B">
+    <span>© 2026 Adam Neuetalia</span>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; font-family: Inter, sans-serif; font-weight: 600; font-size: 12px; color: #1E1B1D">
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Klarna</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">PayPal</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">VISA</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Mastercard</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Apple Pay</span>
+    </div>
+  </div>
+</footer>
+</template>
+<template id="dc-tpl-Header">
+<header dir="{{dir}}" style="width: 100%; background: #FFFFFF; font-family: {{font}}; color: #1E1B1D; border-bottom: 1px solid #ECE8E7">
+  <div style="background: #F9E4EC; color: #8A2752; font-size: 13px; text-align: center; padding: 9px 16px; letter-spacing: 0.01em">{{announce}}</div>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 18px 32px 0; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+    <a href="{{homeHref}}" style="text-decoration: none; display: flex; align-items: center; gap: 10px; color: #1E1B1D" aria-label="Adam Neuetalia – Startseite">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" stroke="#B8336A" stroke-width="2" stroke-linejoin="round"></path></svg>
+      <span style="display: flex; flex-direction: column; line-height: 1">
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 25px; font-weight: 500; letter-spacing: -0.01em">Adam Neuetalia</span>
+        <span style="font-family: Inter, sans-serif; font-size: 10px; letter-spacing: 0.22em; color: #6B6568; margin-top: 5px">FLORISTIK &amp; GESCHENKE</span>
+      </span>
+    </a>
+    <label style="flex: 1 1 320px; display: flex; align-items: center; gap: 10px; background: #F5F3F2; border-radius: 999px; padding: 0 18px; height: 46px; min-width: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6568" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input type="search" placeholder="{{searchPh}}" aria-label="{{searchPh}}" style="border: 0; background: transparent; outline: none; font: inherit; font-size: 14px; flex: 1; min-width: 0; color: #1E1B1D">
+    </label>
+    <div style="display: flex; align-items: center; gap: 6px">
+      <div style="display: flex; border: 1px solid #E6E2E1; border-radius: 999px; padding: 3px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600">
+        <a href="index.html" style="text-decoration: none; padding: 6px 10px; border-radius: 999px; background: {{deBg}}; color: {{deFg}}">DE</a>
+        <a href="index.html" style="text-decoration: none; padding: 6px 10px; border-radius: 999px; color: #1E1B1D">EN</a>
+        <a href="ar.html" style="text-decoration: none; padding: 6px 10px; border-radius: 999px; background: {{arBg}}; color: {{arFg}}">AR</a>
+      </div>
+      <a href="login.html" class="ib" aria-label="{{acc}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+      </a>
+      <a href="account.html" class="ib" aria-label="{{wish}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"></path></svg>
+      </a>
+      <a href="cart.html" class="ib" aria-label="{{cart}}" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <span class="badge" style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #B8336A; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{count}}</span>
+      </a>
+    </div>
+  </div>
+  <nav style="max-width: 1320px; margin: 0 auto; padding: 14px 32px 0; display: flex; gap: 30px; flex-wrap: wrap; font-size: 14.5px; font-weight: 500">
+    <sc-for list="{{nav}}" as="item" hint-placeholder-count="7">
+      <a class="nl" href="{{item.href}}" style="text-decoration: none; padding-bottom: 14px; color: {{item.color}}; border-bottom: 2px solid {{item.line}}">{{item.label}}</a>
+    </sc-for>
+  </nav>
+</header>
+</template>
+<template id="dc-tpl-Collection">
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #1E1B1D; background: #FFFFFF">
+  <dc-import name="Header" lang="de" active="1" count="2" hint-size="100%,150px"></dc-import>
+
+  <section style="max-width: 1320px; margin: 0 auto; padding: 28px 32px 0">
+    <div style="font-size: 13px; color: #6B6568; display: flex; gap: 8px"><a href="index.html" style="color: #6B6568">Startseite</a><span>/</span><span style="color: #1E1B1D">Personalisierte Geschenke</span></div>
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 18px">
+      <div style="max-width: 640px">
+        <h1 class="in" style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 48px; letter-spacing: -0.015em">Personalisierte Geschenke</h1>
+        <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #5F5A5D">Mit Namen, Foto oder Gravur – jedes Stück wird nur für dich gefertigt.</p>
+      </div>
+      <span style="font-size: 14px; color: #5F5A5D">{{countLabel}}</span>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 26px">
+      <sc-for list="{{subcats}}" as="c" hint-placeholder-count="6">
+        <button type="button" onClick="{{c.pick}}" style="font: inherit; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 96px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <aside style="flex: 1 1 240px; max-width: 280px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Anlass</span>
+        <sc-for list="{{occ}}" as="o" hint-placeholder-count="5">
+          <button type="button" onClick="{{o.toggle}}" style="display: flex; gap: 12px; align-items: center; background: transparent; border: 0; padding: 4px 0; cursor: pointer; font: inherit; font-size: 15px; color: #1E1B1D; text-align: left">
+            <span style="width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>{{o.label}}
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Preis</span>
+        <div style="position: relative; height: 4px; background: #ECE8E7; border-radius: 2px; margin: 10px 0">
+          <div style="position: absolute; left: 0; width: {{pricePct}}; height: 4px; background: #B8336A; border-radius: 2px"></div>
+          <span style="position: absolute; left: {{pricePct}}; top: -8px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #FFFFFF; border: 2px solid #B8336A; box-sizing: border-box"></span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{prices}}" as="p" hint-placeholder-count="3">
+            <button type="button" onClick="{{p.pick}}" style="flex: 1; font: inherit; font-size: 13px; padding: 8px 0; border-radius: 10px; cursor: pointer; border: 1px solid {{p.border}}; background: #FFFFFF; color: #1E1B1D">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Farbe</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <sc-for list="{{colors}}" as="c" hint-placeholder-count="6">
+            <button type="button" onClick="{{c.pick}}" aria-label="{{c.label}}" style="width: 36px; height: 36px; border-radius: 50%; padding: 3px; cursor: pointer; background: #FFFFFF; border: {{c.ring}}; box-sizing: border-box"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{c.hex}}; border: 1px solid #E6E2E1; box-sizing: border-box"></span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="background: #F9E4EC; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-family: Fraunces, serif; font-size: 20px">Firmengeschenke?</span>
+        <span style="font-size: 13px; line-height: 1.55; color: #5F5A5D">Mit Logo graviert, ab [Menge] Stück. Wir beraten dich gern.</span>
+        <a href="index.html" style="font-size: 14px; font-weight: 600; color: #8A2752">Anfrage senden →</a>
+      </div>
+    </aside>
+
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <sc-for list="{{activeTags}}" as="t" hint-placeholder-count="2">
+            <span style="font-size: 13px; background: #F5F3F2; border-radius: 999px; padding: 8px 14px">{{t}} ×</span>
+          </sc-for>
+        </div>
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #5F5A5D">Sortieren
+          <select style="height: 42px; border: 1px solid #DCD6D5; border-radius: 999px; padding: 0 16px; font: inherit; font-size: 14px; background: #FFFFFF; color: #1E1B1D">
+            <option>Beliebtheit</option><option>Neueste</option><option>Preis aufsteigend</option><option>Preis absteigend</option>
+          </select>
+        </label>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px">
+        <sc-for list="{{items}}" as="p" hint-placeholder-count="9">
+          <div class="card rv" style="display: flex; flex-direction: column; gap: 12px">
+            <a class="zoomwrap" href="product.html" style="position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: {{p.bg}}; text-decoration: none">
+              <img src="{{p.img}}" alt="{{p.t}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px">
+              <sc-if value="{{p.badge}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 14px; left: 14px; background: {{p.badgeBg}}; color: {{p.badgeFg}}; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">{{p.badge}}</span></sc-if>
+            </a>
+            <div style="display: flex; justify-content: space-between; gap: 10px; align-items: start">
+              <a href="product.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 4px; color: #1E1B1D">
+                <span style="font-size: 15px; font-weight: 500">{{p.t}}</span>
+                <span style="font-size: 13px; color: #5F5A5D">{{p.d}}</span>
+                <span style="font-size: 15px; font-weight: 600; margin-top: 4px">{{p.p}}</span>
+              </a>
+              <button type="button" onClick="{{p.wish}}" aria-label="Zur Wunschliste" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #ECE8E7; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="{{p.fill}}" stroke="#B8336A" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"></path></svg>
+              </button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px">
+        <span style="font-size: 13px; color: #6B6568">9 von 48 Produkten</span>
+        <div style="width: 220px; height: 3px; background: #ECE8E7; border-radius: 2px"><div style="width: 19%; height: 3px; background: #B8336A; border-radius: 2px"></div></div>
+        <button type="button" style="margin-top: 6px; font: inherit; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 999px; border: 1px solid #1E1B1D; background: #FFFFFF; cursor: pointer; color: #1E1B1D">Mehr laden</button>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="de" hint-size="100%,420px"></dc-import>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+DC.register("Footer", function (DCLogic) {
+
+class Component extends DCLogic {
+  renderVals() {
+    const ar = (this.props.lang ?? 'de') === 'ar';
+    const L = (label, href) => ({ label, href: href || 'index.html' });
+    return {
+      dir: ar ? 'rtl' : 'ltr',
+      font: ar ? "'IBM Plex Sans Arabic', Inter, sans-serif" : 'Inter, system-ui, sans-serif',
+      about: ar ? 'هدية و ورد – ورود طازجة وهدايا مخصّصة تُصنع يدويًا بحب. كل شيء من أجل ابتسامة.' : 'Hadiya & Ward – frische Blumen und personalisierte Geschenke, von Hand mit Liebe gestaltet. Alles für ein Lächeln.',
+      cols: ar ? [
+        { title: 'تسوّق', links: [L('الورود', 'collection.html'), L('هدايا مخصّصة', 'collection.html'), L('بوكسات الهدايا', 'collection.html'), L('المناسبات', 'collection.html')] },
+        { title: 'خدمة العملاء', links: [L('حسابي', 'account.html'), L('الشحن والتوصيل'), L('الإرجاع'), L('تواصل معنا')] },
+        { title: 'قانوني', links: [L('بيانات الناشر'), L('الخصوصية'), L('الشروط والأحكام')] }
+      ] : [
+        { title: 'Shop', links: [L('Blumen', 'collection.html'), L('Personalisierte Geschenke', 'collection.html'), L('Geschenkboxen', 'collection.html'), L('Anlässe', 'collection.html')] },
+        { title: 'Service', links: [L('Mein Konto', 'account.html'), L('Versand & Lieferung'), L('Rückgabe'), L('Kontakt')] },
+        { title: 'Rechtliches', links: [L('Impressum'), L('Datenschutz'), L('AGB'), L('Widerrufsrecht')] }
+      ]
+    };
+  }
+}
+
+return Component;
+}, {"lang": "de"});
+DC.register("Header", function (DCLogic) {
+
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang ?? 'de';
+    const T = {
+      de: { announce: 'Persönliche Geschenke & frische Blumen – liebevoll von Hand gestaltet', search: 'Wonach suchst du? Blumen, Tasse, Name …', acc: 'Mein Konto', wish: 'Wunschliste', cart: 'Warenkorb',
+        nav: ['Blumen', 'Personalisierte Geschenke', 'Geschenkboxen', 'Teddys', 'Tassen & Textil', 'Anlässe', 'Sale'] },
+      en: { announce: 'Personalised gifts & fresh flowers – lovingly made by hand', search: 'What are you looking for?', acc: 'My account', wish: 'Wishlist', cart: 'Cart',
+        nav: ['Flowers', 'Personalised gifts', 'Gift boxes', 'Teddies', 'Mugs & apparel', 'Occasions', 'Sale'] },
+      ar: { announce: 'هدايا مخصّصة وورود طازجة – مصنوعة يدويًا بكل حب', search: 'عن ماذا تبحث؟ ورد، كوب، اسم …', acc: 'حسابي', wish: 'قائمة الرغبات', cart: 'سلة التسوق',
+        nav: ['الورود', 'هدايا مخصّصة', 'بوكسات الهدايا', 'الدباديب', 'أكواب وملابس', 'المناسبات', 'تخفيضات'] }
+    }[lang];
+    const active = this.props.active ?? -1;
+    const ar = lang === 'ar';
+    return {
+      dir: ar ? 'rtl' : 'ltr',
+      font: ar ? "'IBM Plex Sans Arabic', Inter, sans-serif" : 'Inter, system-ui, sans-serif',
+      announce: T.announce, searchPh: T.search, acc: T.acc, wish: T.wish, cart: T.cart,
+      count: this.props.count ?? 2,
+      homeHref: ar ? 'ar.html' : 'index.html',
+      deBg: ar ? 'transparent' : '#1E1B1D', deFg: ar ? '#1E1B1D' : '#FFFFFF',
+      arBg: ar ? '#1E1B1D' : 'transparent', arFg: ar ? '#FFFFFF' : '#1E1B1D',
+      nav: T.nav.map((label, i) => ({ label, href: 'collection.html',
+        color: i === 6 ? '#B8336A' : (i === active ? '#B8336A' : '#1E1B1D'),
+        line: i === active ? '#B8336A' : 'transparent' }))
+    };
+  }
+}
+
+return Component;
+}, {"lang": "de", "active": -1, "count": 2});
+DC.register("Collection", function (DCLogic) {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sub: 0, occ: { 0: true }, price: 1, color: 1, wish: {} }; }
+  renderVals() {
+    const s = this.state;
+    const SUB = ['Alle', 'Tassen', 'Shirts', 'Holz & Gravur', 'Rosenboxen', 'Teddys'];
+    const OCC = ['Geburtstag', 'Jahrestag', 'Muttertag', 'Hochzeit', 'Danke'];
+    const PR = ['bis 20 €', 'bis 40 €', 'alle'];
+    const COL = [['Weiß', '#FFFFFF'], ['Rosé', '#E9A3BF'], ['Rot', '#B3243A'], ['Schwarz', '#1E1B1D'], ['Gold', '#C9A45C'], ['Grau', '#9C9598']];
+    const P = [
+      ['Musik-Fototasse', 'Foto + Song-Code', '14,99 €', 'Bestseller'], ['Partner-Shirts', 'Mit Initiale', '21,99 €', ''], ['Holzherz mit Gravur', 'Name & Datum', '19,99 €', 'Gravur'],
+      ['Rosenbox „Für immer“', 'Mit Pralinen', '27,99 €', 'Neu'], ['Teddy mit Namensherz', '30 cm, flauschig', '24,99 €', ''], ['Magische Tasse', 'Foto erscheint bei Wärme', '17,99 €', ''],
+      ['Explosionsbox', 'Fotos & Botschaften', '29,99 €', 'Personalisierbar'], ['Holz-Fotorahmen', 'Lasergraviert', '22,99 €', ''], ['Kissen mit Foto', '40 × 40 cm', '19,99 €', '']
+    ];
+    const IMG = ["assets/mug.svg", "assets/shirts.svg", "assets/woodheart.svg", "assets/rosebox.svg", "assets/teddy.svg", "assets/magicmug.svg", "assets/explosion.svg", "assets/frame.svg", "assets/cushion.svg"];
+    const occTags = OCC.filter((_, i) => s.occ[i]);
+    return {
+      countLabel: '48 Produkte',
+      subcats: SUB.map((label, i) => ({ label, pick: () => this.setState({ sub: i }), bg: i === s.sub ? '#1E1B1D' : '#FFFFFF', fg: i === s.sub ? '#FFFFFF' : '#1E1B1D', border: i === s.sub ? '#1E1B1D' : '#DCD6D5' })),
+      occ: OCC.map((label, i) => ({ label, bg: s.occ[i] ? '#B8336A' : '#FFFFFF', bd: s.occ[i] ? '#B8336A' : '#BDB6B8', toggle: () => this.setState({ occ: { ...s.occ, [i]: !s.occ[i] } }) })),
+      prices: PR.map((label, i) => ({ label, border: i === s.price ? '#B8336A' : '#DCD6D5', pick: () => this.setState({ price: i }) })),
+      pricePct: ['33%', '66%', '100%'][s.price],
+      colors: COL.map(([label, hex], i) => ({ label, hex, ring: i === s.color ? '2px solid #B8336A' : '1px solid transparent', pick: () => this.setState({ color: i }) })),
+      activeTags: occTags.concat([PR[s.price]]),
+      items: P.map(([t, d, p, badge], i) => ({ t, d, p, badge, img: IMG[i],
+        badgeBg: badge === 'Neu' ? '#B8336A' : '#FFFFFF', badgeFg: badge === 'Neu' ? '#FFFFFF' : '#1E1B1D',
+        bg: i % 2 ? '#EEEAE9' : '#F3E6EB',
+        fill: s.wish[i] ? '#B8336A' : 'none', wish: () => this.setState({ wish: { ...s.wish, [i]: !s.wish[i] } }) }))
+    };
+  }
+}
+
+return Component;
+}, {});
+DC.mount("Collection");
+</script>
+</body>
+</html>

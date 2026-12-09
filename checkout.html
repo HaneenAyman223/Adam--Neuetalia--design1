@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse (Shopify Checkout) · Adam Neuetalia</title>
+<link rel="icon" href="assets/favicon.svg">
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#8A2752}a:hover{color:#1E1B1D}
+.btn{transition:background .2s ease}
+.btn:hover{background:#9C2A59 !important}
+input:focus,select:focus{outline:2px solid #B8336A;outline-offset:0}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+.kb{animation:kb 2s cubic-bezier(.2,.7,.2,1) both}.float{animation:float 5s ease-in-out infinite}.marq{animation:marq 38s linear infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}.fade{animation:fadein .45s ease both}
+.zoomwrap{overflow:hidden}.zoomwrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoomwrap:hover img,.card:hover .zoomwrap img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:translateX(-5px)}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);animation:shine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+.ic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.chip:hover .ic{transform:scale(1.1) rotate(-6deg)}button{transition:background-color .25s,color .25s,border-color .25s,transform .15s}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.dcnav{position:fixed;left:16px;bottom:16px;z-index:9999;font-family:Inter,system-ui,sans-serif;font-size:13px}
+.dcnav summary{list-style:none;cursor:pointer;background:#1E1B1D;color:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.dcnav summary::-webkit-details-marker{display:none}
+.dcnav div{margin-bottom:8px;background:#fff;border:1px solid #ECE8E7;border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+.dcnav a{padding:9px 12px;border-radius:10px;color:#1E1B1D;text-decoration:none}.dcnav a:hover{background:#F9E4EC;color:#8A2752}
+.dcnav details[open] summary{background:#B8336A}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="dcnav" aria-label="Design-Seiten"><details><summary>Seiten ▾</summary><div><a href="index.html">Startseite (DE)</a><a href="ar.html">الرئيسية (AR)</a><a href="mobile.html">Startseite mobil</a><a href="collection.html">Kategorie</a><a href="product.html">Produkt + Personalisierung</a><a href="cart.html">Warenkorb</a><a href="checkout.html" style="font-weight:600">Kasse</a><a href="confirmation.html">Bestätigung</a><a href="login.html">Anmelden</a><a href="account.html">Mein Konto</a><a href="404.html">404</a></div></details></nav>
+<template id="dc-tpl-Checkout">
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #1E1B1D; background: #FFFFFF; display: flex; flex-wrap: wrap; min-height: 1300px">
+  <!-- FORM -->
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; justify-content: flex-end; padding: 40px 56px 64px; box-sizing: border-box">
+    <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 28px">
+      <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px; color: #1E1B1D">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" stroke="#B8336A" stroke-width="2"></path></svg>
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 500">Adam Neuetalia</span>
+      </a>
+      <div style="display: flex; gap: 8px; font-size: 13px; color: #6B6568; flex-wrap: wrap">
+        <a href="cart.html">Warenkorb</a><span>›</span><span style="color: #1E1B1D; font-weight: 600">Information &amp; Versand</span><span>›</span><span>Zahlung</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 13px; color: #6B6568; text-align: center">Express-Checkout</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <a href="confirmation.html" style="height: 50px; border-radius: 10px; background: #FFC439; color: #1E1B1D; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 700">PayPal</a>
+          <a href="confirmation.html" style="height: 50px; border-radius: 10px; background: #000000; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600">Apple Pay</a>
+          <a href="confirmation.html" style="height: 50px; border-radius: 10px; background: #FFB3C7; color: #1E1B1D; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 700">Klarna</a>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Kontakt</h2><a href="login.html" style="font-size: 14px">Anmelden</a></div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">E-Mail<input type="email" value="lina@example.de" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px; color: #1E1B1D"></label>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Lieferung</h2>
+        <button type="button" onClick="{{toggleGift}}" style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; border: 1px solid {{giftBorder}}; background: {{giftBg}}; cursor: pointer; font: inherit; font-size: 14px; text-align: left; color: #1E1B1D">
+          <span style="width: 20px; height: 20px; flex: none; border-radius: 6px; border: 1.5px solid {{giftBox}}; background: {{giftFill}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>
+          <span><b>Als Geschenk direkt verschicken</b> – Preise werden auf dem Lieferschein ausgeblendet</span>
+        </button>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">{{firstLabel}}<input type="text" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">Nachname<input type="text" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px"></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">Straße und Hausnummer<input type="text" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px"></label>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">PLZ<input type="text" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">Stadt<input type="text" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">Land<select style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; background: #FFFFFF"><option>Deutschland</option><option>Österreich</option><option>Schweiz</option></select></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5F5A5D">Wunsch-Liefertermin (optional)<input type="date" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px"></label>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Versandart</h2>
+        <div style="border: 1px solid #DCD6D5; border-radius: 12px; overflow: hidden">
+          <sc-for list="{{ships}}" as="o" hint-placeholder-count="2">
+            <button type="button" onClick="{{o.pick}}" style="width: 100%; display: flex; gap: 14px; align-items: center; padding: 16px; border: 0; border-bottom: 1px solid #ECE8E7; background: {{o.bg}}; cursor: pointer; font: inherit; font-size: 14px; text-align: left; color: #1E1B1D">
+              <span style="width: 18px; height: 18px; border-radius: 50%; border: {{o.ring}}; box-sizing: border-box; flex: none"></span>
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-weight: 600">{{o.t}}</b><span style="color: #5F5A5D; font-size: 13px">{{o.d}}</span></span>
+              <span style="font-weight: 600">{{o.p}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Zahlung</h2>
+        <span style="font-size: 13px; color: #6B6568; margin-top: -6px">Alle Transaktionen sind sicher und verschlüsselt.</span>
+        <div style="border: 1px solid #DCD6D5; border-radius: 12px; overflow: hidden">
+          <sc-for list="{{pays}}" as="o" hint-placeholder-count="4">
+            <div style="border-bottom: 1px solid #ECE8E7; background: {{o.bg}}">
+              <button type="button" onClick="{{o.pick}}" style="width: 100%; display: flex; gap: 14px; align-items: center; padding: 16px; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 14px; text-align: left; color: #1E1B1D">
+                <span style="width: 18px; height: 18px; border-radius: 50%; border: {{o.ring}}; box-sizing: border-box; flex: none"></span>
+                <span style="flex: 1; font-weight: 600">{{o.t}}</span>
+                <span style="font-size: 12px; color: #6B6568">{{o.d}}</span>
+              </button>
+              <sc-if value="{{o.showCard}}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 0 16px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+                  <input type="text" placeholder="Kartennummer" aria-label="Kartennummer" style="grid-column: span 2; height: 48px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 14px">
+                  <input type="text" placeholder="MM / JJ" aria-label="Ablaufdatum" style="height: 48px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 14px">
+                  <input type="text" placeholder="CVC" aria-label="Prüfnummer" style="height: 48px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 14px">
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <a class="btn shine" href="confirmation.html" style="height: 58px; display: flex; align-items: center; justify-content: center; background: #B8336A; color: #FFFFFF; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 17px">Jetzt kaufen · {{total}}</a>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; border-top: 1px solid #ECE8E7; padding-top: 18px"><a href="index.html">Widerrufsrecht</a><a href="index.html">Versand</a><a href="index.html">Datenschutz</a><a href="index.html">AGB</a><a href="index.html">Impressum</a></div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <aside style="flex: 1 1 420px; background: #F7F4F3; border-left: 1px solid #ECE8E7; padding: 40px 56px; box-sizing: border-box">
+    <div style="max-width: 440px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 24px">
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+        <div style="display: flex; gap: 14px; align-items: center">
+          <div style="position: relative; width: 64px; height: 64px; flex: none; border-radius: 12px; background: {{l.bg}}; border: 1px solid #E6E2E1"><img src="{{l.img}}" alt="{{l.t}}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block">
+            <span style="position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: #6B6568; color: #FFFFFF; font-size: 12px; display: flex; align-items: center; justify-content: center">1</span>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{l.t}}</span><span style="font-size: 12px; color: #6B6568">{{l.d}}</span></div>
+          <span style="font-size: 14px; font-weight: 600">{{l.p}}</span>
+        </div>
+      </sc-for>
+      <div style="display: flex; gap: 8px; margin-top: 6px">
+        <input type="text" placeholder="Rabattcode oder Geschenkkarte" aria-label="Rabattcode" style="flex: 1; min-width: 0; height: 48px; border: 1px solid #DCD6D5; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 14px; background: #FFFFFF">
+        <button type="button" style="height: 48px; padding: 0 18px; border-radius: 10px; border: 0; background: #E6E2E1; font: inherit; font-weight: 600; font-size: 14px; color: #1E1B1D; cursor: pointer">Anwenden</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5F5A5D">Zwischensumme</span><span>42,98 €</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5F5A5D">Versand</span><span>{{shipCost}}</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E0DBDA; padding-top: 16px"><span style="font-size: 18px; font-weight: 600">Gesamt</span><span style="font-size: 24px; font-weight: 700">{{total}}</span></div>
+      <span style="font-size: 12px; color: #6B6568; margin-top: -10px">inkl. MwSt.</span>
+    </div>
+  </aside>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+DC.register("Checkout", function (DCLogic) {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { gift: false, ship: 0, pay: 1 }; }
+  renderVals() {
+    const s = this.state;
+    const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+    const SH = [{ t: 'DHL Standard', d: '[X–Y] Werktage nach Fertigung', c: 4.99 }, { t: 'DHL Express', d: 'Am nächsten Werktag nach Fertigung', c: 9.99 }];
+    const PA = [{ t: 'PayPal', d: '' }, { t: 'Kredit- oder Debitkarte', d: 'Visa · Mastercard · Amex' }, { t: 'Klarna', d: 'Rechnung oder Ratenkauf' }, { t: 'Apple Pay / Google Pay', d: '' }];
+    const ring = (on) => on ? '6px solid #B8336A' : '1.5px solid #BDB6B8';
+    return {
+      toggleGift: () => this.setState({ gift: !s.gift }),
+      giftBg: s.gift ? '#FDF3F7' : '#FFFFFF', giftBorder: s.gift ? '#B8336A' : '#DCD6D5',
+      giftFill: s.gift ? '#B8336A' : '#FFFFFF', giftBox: s.gift ? '#B8336A' : '#BDB6B8',
+      firstLabel: s.gift ? 'Vorname der beschenkten Person' : 'Vorname',
+      ships: SH.map((o, i) => ({ ...o, p: eur(o.c), ring: ring(i === s.ship), bg: i === s.ship ? '#FDF3F7' : '#FFFFFF', pick: () => this.setState({ ship: i }) })),
+      pays: PA.map((o, i) => ({ ...o, ring: ring(i === s.pay), bg: i === s.pay ? '#FDF3F7' : '#FFFFFF', showCard: i === s.pay && i === 1, pick: () => this.setState({ pay: i }) })),
+      lines: [{ t: 'Musik-Fototasse', d: 'Lina & Omar · Script · Rosé', p: '14,99 €', bg: '#F3E6EB', img: 'assets/mug.svg' }, { t: 'Rosenbox „Für immer“', d: 'Rot · mit Pralinen', p: '27,99 €', bg: '#EEEAE9', img: 'assets/rosebox.svg' }],
+      shipCost: eur(SH[s.ship].c), total: eur(42.98 + SH[s.ship].c)
+    };
+  }
+}
+
+return Component;
+}, {});
+DC.mount("Checkout");
+</script>
+</body>
+</html>

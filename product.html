@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktseite mit Personalisierung · Adam Neuetalia</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.nl{background:linear-gradient(#B8336A,#B8336A) left bottom/0 2px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1),color .25s}.nl:hover{background-size:100% 2px}[dir=rtl] .nl{background-position:right bottom}
+.badge{animation:pop .5s cubic-bezier(.2,.7,.2,1) .6s both}@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.ib{transition:transform .25s}.ib:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=Great+Vibes&amp;family=Playfair+Display:wght@500&amp;family=Montserrat:wght@600&amp;family=Aref+Ruqaa:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.btn{transition:background .2s ease}
+.btn:hover{background:#9C2A59 !important;color:#FFFFFF !important}
+.mugtext{transition:color .25s ease, font-size .25s ease}
+input:focus,textarea:focus{outline:2px solid #B8336A;outline-offset:1px}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+.kb{animation:kb 2s cubic-bezier(.2,.7,.2,1) both}.float{animation:float 5s ease-in-out infinite}.marq{animation:marq 38s linear infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}.fade{animation:fadein .45s ease both}
+.zoomwrap{overflow:hidden}.zoomwrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoomwrap:hover img,.card:hover .zoomwrap img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:translateX(-5px)}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);animation:shine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+.ic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.chip:hover .ic{transform:scale(1.1) rotate(-6deg)}button{transition:background-color .25s,color .25s,border-color .25s,transform .15s}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.dcnav{position:fixed;left:16px;bottom:16px;z-index:9999;font-family:Inter,system-ui,sans-serif;font-size:13px}
+.dcnav summary{list-style:none;cursor:pointer;background:#1E1B1D;color:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.dcnav summary::-webkit-details-marker{display:none}
+.dcnav div{margin-bottom:8px;background:#fff;border:1px solid #ECE8E7;border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+.dcnav a{padding:9px 12px;border-radius:10px;color:#1E1B1D;text-decoration:none}.dcnav a:hover{background:#F9E4EC;color:#8A2752}
+.dcnav details[open] summary{background:#B8336A}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="dcnav" aria-label="Design-Seiten"><details><summary>Seiten ▾</summary><div><a href="index.html">Startseite (DE)</a><a href="ar.html">الرئيسية (AR)</a><a href="mobile.html">Startseite mobil</a><a href="collection.html">Kategorie</a><a href="product.html" style="font-weight:600">Produkt + Personalisierung</a><a href="cart.html">Warenkorb</a><a href="checkout.html">Kasse</a><a href="confirmation.html">Bestätigung</a><a href="login.html">Anmelden</a><a href="account.html">Mein Konto</a><a href="404.html">404</a></div></details></nav>
+<template id="dc-tpl-Footer">
+<footer dir="{{dir}}" style="width: 100%; background: #000000; color: #D9D4D6; font-family: {{font}}; font-size: 14px">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 18px">
+      <img src="assets/logo.png" alt="Adam Neuetalia – Floristik &amp; Geschenke" style="width: 100%; max-width: 420px; height: auto">
+      <p style="margin: 0; line-height: 1.6; max-width: 380px; color: #B7B0B3">{{about}}</p>
+      <div style="display: flex; gap: 10px">
+        <a href="https://instagram.com" aria-label="Instagram" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>
+        </a>
+        <a href="https://facebook.com" aria-label="Facebook" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"></path></svg>
+        </a>
+        <a href="https://tiktok.com" aria-label="TikTok" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5 5"></path></svg>
+        </a>
+      </div>
+    </div>
+    <sc-for list="{{cols}}" as="col" hint-placeholder-count="3">
+      <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px">
+        <div style="color: #FFFFFF; font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{col.title}}</div>
+        <sc-for list="{{col.links}}" as="l" hint-placeholder-count="4">
+          <a href="{{l.href}}" style="color: #B7B0B3; text-decoration: none">{{l.label}}</a>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 22px 32px 32px; border-top: 1px solid #262224; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; color: #8F878B">
+    <span>© 2026 Adam Neuetalia</span>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; font-family: Inter, sans-serif; font-weight: 600; font-size: 12px; color: #1E1B1D">
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Klarna</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">PayPal</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">VISA</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Mastercard</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Apple Pay</span>
+    </div>
+  </div>
+</footer>
+</template>
+<template id="dc-tpl-Header">
+<header dir="{{dir}}" style="width: 100%; background: #FFFFFF; font-family: {{font}}; color: #1E1B1D; border-bottom: 1px solid #ECE8E7">
+  <div style="background: #F9E4EC; color: #8A2752; font-size: 13px; text-align: center; padding: 9px 16px; letter-spacing: 0.01em">{{announce}}</div>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 18px 32px 0; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+    <a href="{{homeHref}}" style="text-decoration: none; display: flex; align-items: center; gap: 10px; color: #1E1B1D" aria-label="Adam Neuetalia – Startseite">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" stroke="#B8336A" stroke-width="2" stroke-linejoin="round"></path></svg>
+      <span style="display: flex; flex-direction: column; line-height: 1">
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 25px; font-weight: 500; letter-spacing: -0.01em">Adam Neuetalia</span>
+        <span style="font-family: Inter, sans-serif; font-size: 10px; letter-spacing: 0.22em; color: #6B6568; margin-top: 5px">FLORISTIK &amp; GESCHENKE</span>
+      </span>
+    </a>
+    <label style="flex: 1 1 320px; display: flex; align-items: center; gap: 10px; background: #F5F3F2; border-radius: 999px; padding: 0 18px; height: 46px; min-width: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6568" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input type="search" placeholder="{{searchPh}}" aria-label="{{searchPh}}" style="border: 0; background: transparent; outline: none; font: inherit; font-size: 14px; flex: 1; min-width: 0; color: #1E1B1D">
+    </label>
+    <div style="display: flex; align-items: center; gap: 6px">
+      <div style="display: flex; border: 1px solid #E6E2E1; border-radius: 999px; padding: 3px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600">
+        <a href="index.html" style="text-decoration: none; padding: 6px 10px; border-radius: 999px; background: {{deBg}}; color: {{deFg}}">DE</a>
+        <a href="index.html" style="text-decoration: none; padding: 6px 10px; border-radius: 999px; color: #1E1B1D">EN</a>
+        <a href="ar.html" style="text-decoration: none; padding: 6px 10px; border-radius: 999px; background: {{arBg}}; color: {{arFg}}">AR</a>
+      </div>
+      <a href="login.html" class="ib" aria-label="{{acc}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+      </a>
+      <a href="account.html" class="ib" aria-label="{{wish}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"></path></svg>
+      </a>
+      <a href="cart.html" class="ib" aria-label="{{cart}}" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <span class="badge" style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #B8336A; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{count}}</span>
+      </a>
+    </div>
+  </div>
+  <nav style="max-width: 1320px; margin: 0 auto; padding: 14px 32px 0; display: flex; gap: 30px; flex-wrap: wrap; font-size: 14.5px; font-weight: 500">
+    <sc-for list="{{nav}}" as="item" hint-placeholder-count="7">
+      <a class="nl" href="{{item.href}}" style="text-decoration: none; padding-bottom: 14px; color: {{item.color}}; border-bottom: 2px solid {{item.line}}">{{item.label}}</a>
+    </sc-for>
+  </nav>
+</header>
+</template>
+<template id="dc-tpl-Product">
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #1E1B1D; background: #FFFFFF">
+  <dc-import name="Header" lang="de" active="1" count="{{cartCount}}" hint-size="100%,150px"></dc-import>
+
+  <div style="max-width: 1320px; margin: 0 auto; padding: 20px 32px 0; font-size: 13px; color: #6B6568; display: flex; gap: 8px; flex-wrap: wrap">
+    <a href="index.html" style="color: #6B6568">Startseite</a><span>/</span>
+    <a href="collection.html" style="color: #6B6568">Personalisierte Geschenke</a><span>/</span>
+    <span style="color: #1E1B1D">Musik-Fototasse</span>
+  </div>
+
+  <section style="max-width: 1320px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <!-- GALLERY / LIVE PREVIEW -->
+    <div class="in" style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 6px; background: #F5F3F2; border-radius: 999px; padding: 4px; align-self: flex-start">
+        <button type="button" onClick="{{showPreview}}" style="font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; background: {{tabPrevBg}}; color: #1E1B1D">Deine Vorschau</button>
+        <button type="button" onClick="{{showPhotos}}" style="font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; background: {{tabPhotoBg}}; color: #1E1B1D">Produktfotos</button>
+      </div>
+      <sc-if value="{{isPreview}}" hint-placeholder-val="{{ true }}">
+        <div class="fade" style="position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 24px; background: #F7F4F3; display: flex; align-items: center; justify-content: center; overflow: hidden">
+          <span style="position: absolute; top: 18px; left: 18px; background: #FFFFFF; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2E9E6A"></span>Live-Vorschau</span>
+          <div class="float" style="position: relative; width: 58%; aspect-ratio: 1 / 1.02">
+            <div style="position: absolute; right: -16%; top: 24%; width: 26%; height: 44%; border: 16px solid #FFFFFF; border-left: 0; border-radius: 0 999px 999px 0; box-shadow: 8px 10px 24px -14px rgba(0,0,0,.35)"></div>
+            <div style="position: absolute; inset: 0; background: #FFFFFF; border-radius: 10px 10px 34px 34px; box-shadow: 0 30px 60px -30px rgba(30,27,29,.45), inset -26px 0 40px -30px rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; box-sizing: border-box">
+              <div style="width: 62%; aspect-ratio: 4 / 3; border-radius: 12px; background: #EFD9E2; display: flex; align-items: center; justify-content: center; color: #8A2752; font-size: 13px; text-align: center">{{photoLabel}}</div>
+              <span class="mugtext" style="font-family: {{fontCss}}; font-size: {{fontSize}}; color: {{inkHex}}; line-height: 1.1; text-align: center; max-width: 90%; overflow-wrap: anywhere">{{displayName}}</span>
+              <div style="display: flex; gap: 3px; align-items: end; height: 22px" aria-hidden="true">
+                <sc-for list="{{bars}}" as="b" hint-placeholder-count="20"><span style="width: 3px; height: {{b}}; background: {{inkHex}}; border-radius: 2px"></span></sc-for>
+              </div>
+            </div>
+          </div>
+          <span style="position: absolute; bottom: 18px; font-size: 13px; color: #6B6568">Die Vorschau aktualisiert sich bei jeder Eingabe</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{isPhotos}}" hint-placeholder-val="{{ false }}">
+        <img data-picture-slot src="assets/mug_square.svg" alt="Musik-Fototasse – Produktfoto" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 24px; background: #F3E6EB; display: block; object-fit: cover">
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <img data-picture-slot src="assets/mug.svg" alt="Fototasse Ansicht 2" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; background: #F3E6EB; display: block; object-fit: cover">
+        <img data-picture-slot src="assets/magicmug.svg" alt="Magische Tasse in Schwarz" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; background: #EEEAE9; display: block; object-fit: cover">
+        <img data-picture-slot src="assets/bouquet.svg" alt="Kombiniert mit Blumenstrauß" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; background: #F3E6EB; display: block; object-fit: cover">
+        <img data-picture-slot src="assets/pralines.svg" alt="Kombiniert mit Pralinen" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; background: #EEEAE9; display: block; object-fit: cover">
+      </div>
+    </div>
+
+    <!-- CONFIGURATOR -->
+    <div class="in d2" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A2752; font-weight: 600">Personalisierbar</span>
+        <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1">Musik-Fototasse mit Song-Code</h1>
+        <div style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #5F5A5D"><span style="color: #B8336A; letter-spacing: 2px">★★★★★</span><span>[Anzahl] Bewertungen</span></div>
+        <div style="display: flex; gap: 12px; align-items: baseline"><span style="font-size: 28px; font-weight: 600">{{priceLabel}}</span><span style="font-size: 13px; color: #6B6568">inkl. MwSt., zzgl. Versand</span></div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5F5A5D">Keramiktasse mit deinem Foto, eurem Lieblingssong als scanbarem Code und einem Namen in deiner Wunschschrift. Spülmaschinenfest bedruckt.</p>
+      </div>
+
+      <div style="border: 1px solid #ECE8E7; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 24px">
+        <label style="display: flex; flex-direction: column; gap: 8px">
+          <span style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>1 · Name oder Text</span><span style="font-weight: 400; color: #6B6568">{{nameCount}}/20</span></span>
+          <input type="text" maxlength="20" value="{{name}}" onInput="{{onName}}" placeholder="z. B. Lina &amp; Omar oder ليلى" style="height: 50px; border: 1px solid #DCD6D5; border-radius: 12px; padding: 0 16px; font: inherit; font-size: 15px">
+          <span style="font-size: 12px; color: #6B6568">Arabische, deutsche und englische Schrift werden automatisch richtig gesetzt.</span>
+        </label>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 14px; font-weight: 600">2 · Schriftart</span>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{fonts}}" as="f" hint-placeholder-count="4">
+              <button type="button" onClick="{{f.pick}}" style="height: 64px; border-radius: 12px; cursor: pointer; background: #FFFFFF; border: {{f.border}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+                <span style="font-family: {{f.css}}; font-size: 20px; color: #1E1B1D">{{f.sample}}</span>
+                <span style="font-family: Inter, sans-serif; font-size: 11px; color: #6B6568">{{f.label}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 14px; font-weight: 600">3 · Schriftfarbe <span style="font-weight: 400; color: #6B6568">– {{inkLabel}}</span></span>
+          <div style="display: flex; gap: 10px">
+            <sc-for list="{{inks}}" as="c" hint-placeholder-count="4">
+              <button type="button" onClick="{{c.pick}}" aria-label="{{c.label}}" style="width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: #FFFFFF; border: {{c.ring}}; padding: 4px; box-sizing: border-box">
+                <span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{c.hex}}"></span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 14px; font-weight: 600">4 · Dein Foto &amp; Song</span>
+          <button type="button" onClick="{{onUpload}}" style="border: 1.5px dashed {{dropBorder}}; background: {{dropBg}}; border-radius: 14px; padding: 18px; display: flex; gap: 14px; align-items: center; cursor: pointer; font: inherit; text-align: left">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B8336A" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #1E1B1D">{{uploadTitle}}</span><span style="font-size: 12px; color: #6B6568">JPG oder PNG, mind. 1000 px – wir prüfen jedes Foto vor dem Druck</span></span>
+          </button>
+          <input type="text" placeholder="Spotify-Link zu eurem Song" style="height: 46px; border: 1px solid #DCD6D5; border-radius: 12px; padding: 0 16px; font: inherit; font-size: 14px">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <button type="button" onClick="{{toggleCard}}" style="display: flex; align-items: center; gap: 12px; background: transparent; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: #1E1B1D">
+            <span style="width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid {{cardBoxBorder}}; background: {{cardBoxBg}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>
+            Grußkarte beilegen <span style="font-weight: 400; color: #6B6568">(gratis)</span>
+          </button>
+          <sc-if value="{{cardOn}}" hint-placeholder-val="{{ true }}">
+            <textarea class="fade" rows="3" placeholder="Deine Nachricht …" style="border: 1px solid #DCD6D5; border-radius: 12px; padding: 12px 16px; font: inherit; font-size: 14px; resize: vertical"></textarea>
+          </sc-if>
+          <button type="button" onClick="{{toggleWrap}}" style="display: flex; align-items: center; gap: 12px; background: transparent; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: #1E1B1D">
+            <span style="width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid {{wrapBoxBorder}}; background: {{wrapBoxBg}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>
+            Geschenkverpackung <span style="font-weight: 400; color: #6B6568">(+ 3,00 €)</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: stretch">
+        <div style="display: flex; align-items: center; border: 1px solid #DCD6D5; border-radius: 999px; height: 56px">
+          <button type="button" onClick="{{dec}}" aria-label="Weniger" style="width: 48px; height: 54px; border: 0; background: transparent; font-size: 20px; cursor: pointer; color: #1E1B1D">−</button>
+          <span style="min-width: 24px; text-align: center; font-weight: 600">{{qty}}</span>
+          <button type="button" onClick="{{inc}}" aria-label="Mehr" style="width: 48px; height: 54px; border: 0; background: transparent; font-size: 20px; cursor: pointer; color: #1E1B1D">+</button>
+        </div>
+        <a class="btn shine" href="cart.html" style="flex: 1; height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #B8336A; color: #FFFFFF; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 16px">In den Warenkorb · {{totalLabel}}</a>
+        <button type="button" onClick="{{toggleWish}}" aria-label="Zur Wunschliste" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid #DCD6D5; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <sc-if value="{{wishOn}}" hint-placeholder-val="{{ false }}"><svg class="pop" width="22" height="22" viewBox="0 0 24 24" fill="#B8336A" stroke="#B8336A" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"></path></svg></sc-if><sc-if value="{{wishOff}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8336A" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"></path></svg></sc-if>
+        </button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 13px; color: #3D393B">
+        <div style="background: #F7F4F3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Fertigung</span><span style="color: #5F5A5D">[X] Werktage</span></div>
+        <div style="background: #F7F4F3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Versand</span><span style="color: #5F5A5D">DHL, mit Tracking</span></div>
+        <div style="background: #F7F4F3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Bezahlen</span><span style="color: #5F5A5D">Klarna, PayPal, Karte</span></div>
+      </div>
+
+      <div style="border-top: 1px solid #ECE8E7">
+        <sc-for list="{{acc}}" as="a" hint-placeholder-count="3">
+          <div style="border-bottom: 1px solid #ECE8E7">
+            <button type="button" onClick="{{a.toggle}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; background: transparent; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: #1E1B1D">{{a.t}}<span style="font-size: 20px; font-weight: 400">{{a.sign}}</span></button>
+            <sc-if value="{{a.open}}" hint-placeholder-val="{{ false }}"><p class="fade" style="margin: 0 0 18px; font-size: 14px; line-height: 1.65; color: #5F5A5D">{{a.d}}</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS SELL -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 88px 32px 96px">
+    <h2 style="margin: 0 0 28px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 34px">Passt wunderbar dazu</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+      <sc-for list="{{related}}" as="r" hint-placeholder-count="4">
+        <a class="card zoomwrap" href="product.html" style="text-decoration: none; color: #1E1B1D; display: flex; flex-direction: column; gap: 12px; border-radius: 20px">
+          <img src="{{r.img}}" alt="{{r.t}}" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: {{r.bg}}; object-fit: cover; display: block">
+          <span style="font-size: 15px; font-weight: 500">{{r.t}}</span>
+          <span style="font-size: 15px; font-weight: 600">{{r.p}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="de" hint-size="100%,420px"></dc-import>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+DC.register("Footer", function (DCLogic) {
+
+class Component extends DCLogic {
+  renderVals() {
+    const ar = (this.props.lang ?? 'de') === 'ar';
+    const L = (label, href) => ({ label, href: href || 'index.html' });
+    return {
+      dir: ar ? 'rtl' : 'ltr',
+      font: ar ? "'IBM Plex Sans Arabic', Inter, sans-serif" : 'Inter, system-ui, sans-serif',
+      about: ar ? 'هدية و ورد – ورود طازجة وهدايا مخصّصة تُصنع يدويًا بحب. كل شيء من أجل ابتسامة.' : 'Hadiya & Ward – frische Blumen und personalisierte Geschenke, von Hand mit Liebe gestaltet. Alles für ein Lächeln.',
+      cols: ar ? [
+        { title: 'تسوّق', links: [L('الورود', 'collection.html'), L('هدايا مخصّصة', 'collection.html'), L('بوكسات الهدايا', 'collection.html'), L('المناسبات', 'collection.html')] },
+        { title: 'خدمة العملاء', links: [L('حسابي', 'account.html'), L('الشحن والتوصيل'), L('الإرجاع'), L('تواصل معنا')] },
+        { title: 'قانوني', links: [L('بيانات الناشر'), L('الخصوصية'), L('الشروط والأحكام')] }
+      ] : [
+        { title: 'Shop', links: [L('Blumen', 'collection.html'), L('Personalisierte Geschenke', 'collection.html'), L('Geschenkboxen', 'collection.html'), L('Anlässe', 'collection.html')] },
+        { title: 'Service', links: [L('Mein Konto', 'account.html'), L('Versand & Lieferung'), L('Rückgabe'), L('Kontakt')] },
+        { title: 'Rechtliches', links: [L('Impressum'), L('Datenschutz'), L('AGB'), L('Widerrufsrecht')] }
+      ]
+    };
+  }
+}
+
+return Component;
+}, {"lang": "de"});
+DC.register("Header", function (DCLogic) {
+
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang ?? 'de';
+    const T = {
+      de: { announce: 'Persönliche Geschenke & frische Blumen – liebevoll von Hand gestaltet', search: 'Wonach suchst du? Blumen, Tasse, Name …', acc: 'Mein Konto', wish: 'Wunschliste', cart: 'Warenkorb',
+        nav: ['Blumen', 'Personalisierte Geschenke', 'Geschenkboxen', 'Teddys', 'Tassen & Textil', 'Anlässe', 'Sale'] },
+      en: { announce: 'Personalised gifts & fresh flowers – lovingly made by hand', search: 'What are you looking for?', acc: 'My account', wish: 'Wishlist', cart: 'Cart',
+        nav: ['Flowers', 'Personalised gifts', 'Gift boxes', 'Teddies', 'Mugs & apparel', 'Occasions', 'Sale'] },
+      ar: { announce: 'هدايا مخصّصة وورود طازجة – مصنوعة يدويًا بكل حب', search: 'عن ماذا تبحث؟ ورد، كوب، اسم …', acc: 'حسابي', wish: 'قائمة الرغبات', cart: 'سلة التسوق',
+        nav: ['الورود', 'هدايا مخصّصة', 'بوكسات الهدايا', 'الدباديب', 'أكواب وملابس', 'المناسبات', 'تخفيضات'] }
+    }[lang];
+    const active = this.props.active ?? -1;
+    const ar = lang === 'ar';
+    return {
+      dir: ar ? 'rtl' : 'ltr',
+      font: ar ? "'IBM Plex Sans Arabic', Inter, sans-serif" : 'Inter, system-ui, sans-serif',
+      announce: T.announce, searchPh: T.search, acc: T.acc, wish: T.wish, cart: T.cart,
+      count: this.props.count ?? 2,
+      homeHref: ar ? 'ar.html' : 'index.html',
+      deBg: ar ? 'transparent' : '#1E1B1D', deFg: ar ? '#1E1B1D' : '#FFFFFF',
+      arBg: ar ? '#1E1B1D' : 'transparent', arFg: ar ? '#FFFFFF' : '#1E1B1D',
+      nav: T.nav.map((label, i) => ({ label, href: 'collection.html',
+        color: i === 6 ? '#B8336A' : (i === active ? '#B8336A' : '#1E1B1D'),
+        line: i === active ? '#B8336A' : 'transparent' }))
+    };
+  }
+}
+
+return Component;
+}, {"lang": "de", "active": -1, "count": 2});
+DC.register("Product", function (DCLogic) {
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { view: 'preview', name: 'Lina & Omar', font: 0, ink: 0, uploaded: false, card: true, wrap: false, qty: 1, wish: false, open: 0 };
+  }
+  renderVals() {
+    const s = this.state;
+    const F = [
+      { label: 'Script', css: "'Great Vibes', cursive", sample: 'Aa', size: '46px' },
+      { label: 'Klassisch', css: "'Playfair Display', serif", sample: 'Aa', size: '36px' },
+      { label: 'Modern', css: "Montserrat, sans-serif", sample: 'Aa', size: '30px' },
+      { label: 'Arabisch', css: "'Aref Ruqaa', serif", sample: 'أب', size: '38px' }
+    ];
+    const I = [
+      { label: 'Schwarz', hex: '#1E1B1D' }, { label: 'Rosé', hex: '#B8336A' },
+      { label: 'Gold', hex: '#A8803A' }, { label: 'Grau', hex: '#6B6568' }
+    ];
+    const price = 14.99 + (s.wrap ? 3 : 0);
+    const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+    const hasArabic = /[؀-ۿ]/.test(s.name);
+    const f = hasArabic && s.font !== 3 ? F[3] : F[s.font];
+    const A = [
+      { t: 'Produktdetails', d: 'Keramik, 330 ml, Höhe ca. 9,5 cm. Druck rundum, spülmaschinen- und mikrowellengeeignet. [Details bitte bestätigen]' },
+      { t: 'So läuft die Personalisierung', d: 'Nach der Bestellung prüft unser Team dein Foto und den Text. Bei Unklarheiten melden wir uns, bevor wir drucken.' },
+      { t: 'Versand & Rückgabe', d: 'Personalisierte Artikel sind vom Umtausch ausgeschlossen, außer bei Mängeln. Versandkosten und Lieferzeiten: [bitte ergänzen].' }
+    ];
+    const bars = [6, 12, 18, 9, 20, 14, 7, 16, 22, 11, 5, 15, 19, 8, 13, 21, 10, 17, 6, 12].map((h) => h + 'px');
+    return {
+      cartCount: 2,
+      isPreview: s.view === 'preview', isPhotos: s.view === 'photos',
+      tabPrevBg: s.view === 'preview' ? '#FFFFFF' : 'transparent', tabPhotoBg: s.view === 'photos' ? '#FFFFFF' : 'transparent',
+      showPreview: () => this.setState({ view: 'preview' }), showPhotos: () => this.setState({ view: 'photos' }),
+      name: s.name, nameCount: s.name.length,
+      displayName: s.name.trim() || 'Dein Name',
+      onName: (e) => this.setState({ name: e.target.value.slice(0, 20), view: 'preview' }),
+      fontCss: f.css, fontSize: f.size,
+      fonts: F.map((x, i) => ({ ...x, border: i === s.font ? '2px solid #B8336A' : '1px solid #DCD6D5', pick: () => this.setState({ font: i, view: 'preview' }) })),
+      inkHex: I[s.ink].hex, inkLabel: I[s.ink].label,
+      inks: I.map((x, i) => ({ ...x, ring: i === s.ink ? '2px solid #B8336A' : '1px solid #DCD6D5', pick: () => this.setState({ ink: i, view: 'preview' }) })),
+      bars,
+      photoLabel: s.uploaded ? 'dein-foto.jpg ✓' : 'Dein Foto',
+      onUpload: () => this.setState({ uploaded: true, view: 'preview' }),
+      uploadTitle: s.uploaded ? 'dein-foto.jpg hochgeladen – ändern' : 'Foto hochladen',
+      dropBorder: s.uploaded ? '#2E9E6A' : '#D9B3C3', dropBg: s.uploaded ? '#F1F8F4' : '#FDF6F9',
+      cardOn: s.card, toggleCard: () => this.setState({ card: !s.card }),
+      cardBoxBg: s.card ? '#B8336A' : '#FFFFFF', cardBoxBorder: s.card ? '#B8336A' : '#BDB6B8',
+      toggleWrap: () => this.setState({ wrap: !s.wrap }),
+      wrapBoxBg: s.wrap ? '#B8336A' : '#FFFFFF', wrapBoxBorder: s.wrap ? '#B8336A' : '#BDB6B8',
+      qty: s.qty, inc: () => this.setState({ qty: Math.min(s.qty + 1, 20) }), dec: () => this.setState({ qty: Math.max(s.qty - 1, 1) }),
+      priceLabel: eur(price), totalLabel: eur(price * s.qty),
+      toggleWish: () => this.setState({ wish: !s.wish }), wishOn: s.wish, wishOff: !s.wish,
+      acc: A.map((a, i) => ({ ...a, open: s.open === i, sign: s.open === i ? '−' : '+', toggle: () => this.setState({ open: s.open === i ? -1 : i }) })),
+      related: [
+        { t: 'Rosenbox „Für immer“', p: '27,99 €', bg: '#F3E6EB', img: 'assets/rosebox.svg' }, { t: 'Teddy mit Namensherz', p: '24,99 €', bg: '#EEEAE9', img: 'assets/teddy.svg' },
+        { t: 'Holzherz mit Gravur', p: '19,99 €', bg: '#F3E6EB', img: 'assets/woodheart.svg' }, { t: 'Pralinen-Geschenkbox', p: '16,99 €', bg: '#EEEAE9', img: 'assets/pralines.svg' }
+      ]
+    };
+  }
+}
+
+return Component;
+}, {});
+DC.mount("Product");
+</script>
+</body>
+</html>
