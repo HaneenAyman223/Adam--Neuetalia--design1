@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kategorieseite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.card{transition:transform .25s ease}
+.card:hover{transform:translateY(-4px)}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+.kb{animation:kb 2s cubic-bezier(.2,.7,.2,1) both}.float{animation:float 5s ease-in-out infinite}.marq{animation:marq 38s linear infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}.fade{animation:fadein .45s ease both}
+.zoomwrap{overflow:hidden}.zoomwrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoomwrap:hover img,.card:hover .zoomwrap img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:translateX(-5px)}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);animation:shine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+.ic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.chip:hover .ic{transform:scale(1.1) rotate(-6deg)}button{transition:background-color .25s,color .25s,border-color .25s,transform .15s}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #1E1B1D; background: #FFFFFF">
+  <dc-import name="Header" lang="de" active="1" count="2" hint-size="100%,150px"></dc-import>
+
+  <section style="max-width: 1320px; margin: 0 auto; padding: 28px 32px 0">
+    <div style="font-size: 13px; color: #6B6568; display: flex; gap: 8px"><a href="Main.dc.html" style="color: #6B6568">Startseite</a><span>/</span><span style="color: #1E1B1D">Personalisierte Geschenke</span></div>
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 18px">
+      <div style="max-width: 640px">
+        <h1 class="in" style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 48px; letter-spacing: -0.015em">Personalisierte Geschenke</h1>
+        <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #5F5A5D">Mit Namen, Foto oder Gravur – jedes Stück wird nur für dich gefertigt.</p>
+      </div>
+      <span style="font-size: 14px; color: #5F5A5D">{{countLabel}}</span>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 26px">
+      <sc-for list="{{subcats}}" as="c" hint-placeholder-count="6">
+        <button type="button" onClick="{{c.pick}}" style="font: inherit; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 96px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <aside style="flex: 1 1 240px; max-width: 280px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Anlass</span>
+        <sc-for list="{{occ}}" as="o" hint-placeholder-count="5">
+          <button type="button" onClick="{{o.toggle}}" style="display: flex; gap: 12px; align-items: center; background: transparent; border: 0; padding: 4px 0; cursor: pointer; font: inherit; font-size: 15px; color: #1E1B1D; text-align: left">
+            <span style="width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>{{o.label}}
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Preis</span>
+        <div style="position: relative; height: 4px; background: #ECE8E7; border-radius: 2px; margin: 10px 0">
+          <div style="position: absolute; left: 0; width: {{pricePct}}; height: 4px; background: #B8336A; border-radius: 2px"></div>
+          <span style="position: absolute; left: {{pricePct}}; top: -8px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #FFFFFF; border: 2px solid #B8336A; box-sizing: border-box"></span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{prices}}" as="p" hint-placeholder-count="3">
+            <button type="button" onClick="{{p.pick}}" style="flex: 1; font: inherit; font-size: 13px; padding: 8px 0; border-radius: 10px; cursor: pointer; border: 1px solid {{p.border}}; background: #FFFFFF; color: #1E1B1D">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Farbe</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <sc-for list="{{colors}}" as="c" hint-placeholder-count="6">
+            <button type="button" onClick="{{c.pick}}" aria-label="{{c.label}}" style="width: 36px; height: 36px; border-radius: 50%; padding: 3px; cursor: pointer; background: #FFFFFF; border: {{c.ring}}; box-sizing: border-box"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{c.hex}}; border: 1px solid #E6E2E1; box-sizing: border-box"></span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="background: #F9E4EC; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-family: Fraunces, serif; font-size: 20px">Firmengeschenke?</span>
+        <span style="font-size: 13px; line-height: 1.55; color: #5F5A5D">Mit Logo graviert, ab [Menge] Stück. Wir beraten dich gern.</span>
+        <a href="Main.dc.html" style="font-size: 14px; font-weight: 600; color: #8A2752">Anfrage senden →</a>
+      </div>
+    </aside>
+
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <sc-for list="{{activeTags}}" as="t" hint-placeholder-count="2">
+            <span style="font-size: 13px; background: #F5F3F2; border-radius: 999px; padding: 8px 14px">{{t}} ×</span>
+          </sc-for>
+        </div>
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #5F5A5D">Sortieren
+          <select style="height: 42px; border: 1px solid #DCD6D5; border-radius: 999px; padding: 0 16px; font: inherit; font-size: 14px; background: #FFFFFF; color: #1E1B1D">
+            <option>Beliebtheit</option><option>Neueste</option><option>Preis aufsteigend</option><option>Preis absteigend</option>
+          </select>
+        </label>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px">
+        <sc-for list="{{items}}" as="p" hint-placeholder-count="9">
+          <div class="card rv" style="display: flex; flex-direction: column; gap: 12px">
+            <a class="zoomwrap" href="Product.dc.html" style="position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: {{p.bg}}; text-decoration: none">
+              <img src="{{p.img}}" alt="{{p.t}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px">
+              <sc-if value="{{p.badge}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 14px; left: 14px; background: {{p.badgeBg}}; color: {{p.badgeFg}}; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">{{p.badge}}</span></sc-if>
+            </a>
+            <div style="display: flex; justify-content: space-between; gap: 10px; align-items: start">
+              <a href="Product.dc.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 4px; color: #1E1B1D">
+                <span style="font-size: 15px; font-weight: 500">{{p.t}}</span>
+                <span style="font-size: 13px; color: #5F5A5D">{{p.d}}</span>
+                <span style="font-size: 15px; font-weight: 600; margin-top: 4px">{{p.p}}</span>
+              </a>
+              <button type="button" onClick="{{p.wish}}" aria-label="Zur Wunschliste" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #ECE8E7; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="{{p.fill}}" stroke="#B8336A" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"></path></svg>
+              </button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px">
+        <span style="font-size: 13px; color: #6B6568">9 von 48 Produkten</span>
+        <div style="width: 220px; height: 3px; background: #ECE8E7; border-radius: 2px"><div style="width: 19%; height: 3px; background: #B8336A; border-radius: 2px"></div></div>
+        <button type="button" style="margin-top: 6px; font: inherit; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 999px; border: 1px solid #1E1B1D; background: #FFFFFF; cursor: pointer; color: #1E1B1D">Mehr laden</button>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="de" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sub: 0, occ: { 0: true }, price: 1, color: 1, wish: {} }; }
+  renderVals() {
+    const s = this.state;
+    const SUB = ['Alle', 'Tassen', 'Shirts', 'Holz & Gravur', 'Rosenboxen', 'Teddys'];
+    const OCC = ['Geburtstag', 'Jahrestag', 'Muttertag', 'Hochzeit', 'Danke'];
+    const PR = ['bis 20 €', 'bis 40 €', 'alle'];
+    const COL = [['Weiß', '#FFFFFF'], ['Rosé', '#E9A3BF'], ['Rot', '#B3243A'], ['Schwarz', '#1E1B1D'], ['Gold', '#C9A45C'], ['Grau', '#9C9598']];
+    const P = [
+      ['Musik-Fototasse', 'Foto + Song-Code', '14,99 €', 'Bestseller'], ['Partner-Shirts', 'Mit Initiale', '21,99 €', ''], ['Holzherz mit Gravur', 'Name & Datum', '19,99 €', 'Gravur'],
+      ['Rosenbox „Für immer“', 'Mit Pralinen', '27,99 €', 'Neu'], ['Teddy mit Namensherz', '30 cm, flauschig', '24,99 €', ''], ['Magische Tasse', 'Foto erscheint bei Wärme', '17,99 €', ''],
+      ['Explosionsbox', 'Fotos & Botschaften', '29,99 €', 'Personalisierbar'], ['Holz-Fotorahmen', 'Lasergraviert', '22,99 €', ''], ['Kissen mit Foto', '40 × 40 cm', '19,99 €', '']
+    ];
+    const IMG = ["../assets/mug.svg", "../assets/shirts.svg", "../assets/woodheart.svg", "../assets/rosebox.svg", "../assets/teddy.svg", "../assets/magicmug.svg", "../assets/explosion.svg", "../assets/frame.svg", "../assets/cushion.svg"];
+    const occTags = OCC.filter((_, i) => s.occ[i]);
+    return {
+      countLabel: '48 Produkte',
+      subcats: SUB.map((label, i) => ({ label, pick: () => this.setState({ sub: i }), bg: i === s.sub ? '#1E1B1D' : '#FFFFFF', fg: i === s.sub ? '#FFFFFF' : '#1E1B1D', border: i === s.sub ? '#1E1B1D' : '#DCD6D5' })),
+      occ: OCC.map((label, i) => ({ label, bg: s.occ[i] ? '#B8336A' : '#FFFFFF', bd: s.occ[i] ? '#B8336A' : '#BDB6B8', toggle: () => this.setState({ occ: { ...s.occ, [i]: !s.occ[i] } }) })),
+      prices: PR.map((label, i) => ({ label, border: i === s.price ? '#B8336A' : '#DCD6D5', pick: () => this.setState({ price: i }) })),
+      pricePct: ['33%', '66%', '100%'][s.price],
+      colors: COL.map(([label, hex], i) => ({ label, hex, ring: i === s.color ? '2px solid #B8336A' : '1px solid transparent', pick: () => this.setState({ color: i }) })),
+      activeTags: occTags.concat([PR[s.price]]),
+      items: P.map(([t, d, p, badge], i) => ({ t, d, p, badge, img: IMG[i],
+        badgeBg: badge === 'Neu' ? '#B8336A' : '#FFFFFF', badgeFg: badge === 'Neu' ? '#FFFFFF' : '#1E1B1D',
+        bg: i % 2 ? '#EEEAE9' : '#F3E6EB',
+        fill: s.wish[i] ? '#B8336A' : 'none', wish: () => this.setState({ wish: { ...s.wish, [i]: !s.wish[i] } }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

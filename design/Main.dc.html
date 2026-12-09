@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Startseite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.card{transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(30,27,29,.35)}
+.btn{transition:background .2s ease}
+.btn:hover{background:#9C2A59 !important;color:#FFFFFF !important}
+.chip:hover{border-color:#B8336A !important}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+.kb{animation:kb 2s cubic-bezier(.2,.7,.2,1) both}.float{animation:float 5s ease-in-out infinite}.marq{animation:marq 38s linear infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}.fade{animation:fadein .45s ease both}
+.zoomwrap{overflow:hidden}.zoomwrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoomwrap:hover img,.card:hover .zoomwrap img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:translateX(-5px)}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);animation:shine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+.ic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.chip:hover .ic{transform:scale(1.1) rotate(-6deg)}button{transition:background-color .25s,color .25s,border-color .25s,transform .15s}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #1E1B1D; background: #FFFFFF">
+  <dc-import name="Header" lang="de" active="-1" count="2" hint-size="100%,150px"></dc-import>
+
+  <!-- HERO -->
+  <section style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 0">
+    <div style="display: flex; flex-wrap: wrap; background: #F7F4F3; border-radius: 28px; overflow: hidden; min-height: 540px">
+      <div style="flex: 1 1 440px; padding: 72px 64px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+        <span class="in" style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A2752; font-weight: 600">Floristik &amp; Geschenke</span>
+        <h1 class="in d1" style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 68px; line-height: 1.02; letter-spacing: -0.02em">Alles für ein <em style="color: #B8336A">Lächeln.</em></h1>
+        <p class="in d2" style="margin: 0; font-size: 18px; line-height: 1.6; color: #5F5A5D; max-width: 440px">Frische Blumen und Geschenke, die du mit Namen, Foto oder deiner eigenen Botschaft persönlich machst – vor dem Bestellen siehst du sofort, wie es aussieht.</p>
+        <div class="in d3" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+          <a class="btn" href="Collection.dc.html" style="background: #B8336A; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 15px">Geschenke entdecken <span class="arr">→</span></a>
+          <a href="Product.dc.html" style="background: #FFFFFF; color: #1E1B1D; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; border: 1px solid #E0DBDA">Jetzt personalisieren</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 520px; position: relative; min-height: 420px">
+        <img data-picture-slot class="kb" src="../assets/hero.svg" alt="Blumenstrauß mit Geschenk und Fototasse" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #EFD9E2; display: block; object-fit: cover">
+        <div class="float" style="position: absolute; left: 28px; bottom: 28px; background: #FFFFFF; border-radius: 18px; padding: 16px 20px; display: flex; gap: 14px; align-items: center; box-shadow: 0 16px 40px -20px rgba(0,0,0,.35)">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: #F9E4EC; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8336A" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z"></path><path d="m13 7 4 4"></path></svg>
+          </div>
+          <div>
+            <div style="font-weight: 600; font-size: 14px">Live-Vorschau</div>
+            <div style="font-size: 13px; color: #5F5A5D">Name eingeben – sofort sehen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div dir="ltr" style="margin-top: 40px; border-top: 1px solid #ECE8E7; border-bottom: 1px solid #ECE8E7; overflow: hidden; white-space: nowrap; padding: 18px 0; font-family: Fraunces, Georgia, serif; font-size: 17px; color: #3D393B">
+    <div class="marq" style="display: inline-flex; width: max-content"><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Handgefertigt im eigenen Atelier<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Live-Vorschau vor dem Kauf<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Grußkarte gratis<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Sicher bezahlen mit Klarna &amp; PayPal<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Arabisch · Deutsch · Englisch<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Handgefertigt im eigenen Atelier<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Live-Vorschau vor dem Kauf<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Grußkarte gratis<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Sicher bezahlen mit Klarna &amp; PayPal<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Arabisch · Deutsch · Englisch<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Handgefertigt im eigenen Atelier<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Live-Vorschau vor dem Kauf<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Grußkarte gratis<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Sicher bezahlen mit Klarna &amp; PayPal<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Arabisch · Deutsch · Englisch<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Handgefertigt im eigenen Atelier<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Live-Vorschau vor dem Kauf<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Grußkarte gratis<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Sicher bezahlen mit Klarna &amp; PayPal<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Arabisch · Deutsch · Englisch<svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27Z" fill="#B8336A"></path></svg></span></div>
+  </div>
+
+  <!-- OCCASIONS -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 0">
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 38px; letter-spacing: -0.01em">Für jeden Anlass</h2>
+      <a href="Collection.dc.html" style="font-size: 14px; font-weight: 600">Alle Anlässe →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{occasions}}" as="o" hint-placeholder-count="6">
+        <a class="chip" href="Collection.dc.html" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 12px; border: 1px solid #ECE8E7; border-radius: 20px; background: #FFFFFF">
+          <div class="ic" style="width: 64px; height: 64px; border-radius: 50%; background: {{o.bg}}; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-size: 26px; color: #8A2752">{{o.ini}}</div>
+          <span style="font-size: 15px; font-weight: 500">{{o.label}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px 0">
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+      <div>
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 38px; letter-spacing: -0.01em">Beliebt gerade</h2>
+        <p style="margin: 8px 0 0; color: #5F5A5D; font-size: 15px">Unsere meistverschenkten Stücke dieser Woche</p>
+      </div>
+      <a href="Collection.dc.html" style="font-size: 14px; font-weight: 600">Alle Bestseller →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+      <a class="card" href="Product.dc.html" style="text-decoration: none; color: #1E1B1D; display: flex; flex-direction: column; gap: 14px; border-radius: 20px">
+        <div class="zoomwrap" style="position: relative; border-radius: 20px">
+          <img data-picture-slot src="../assets/mug.svg" alt="Musik-Fototasse" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: #F3E6EB; display: block; object-fit: cover">
+          <span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Personalisierbar</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+          <span style="font-size: 16px; font-weight: 500">Musik-Fototasse mit Song-Code</span>
+          <span style="font-size: 13px; color: #5F5A5D">Dein Foto + euer Lied zum Scannen</span>
+          <span style="font-size: 16px; font-weight: 600; margin-top: 4px">14,99 €</span>
+        </div>
+      </a>
+      <a class="card" href="Product.dc.html" style="text-decoration: none; color: #1E1B1D; display: flex; flex-direction: column; gap: 14px; border-radius: 20px">
+        <div class="zoomwrap" style="position: relative; border-radius: 20px">
+          <img data-picture-slot src="../assets/rosebox.svg" alt="Rosenbox" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: #EEEAE9; display: block; object-fit: cover">
+          <span style="position: absolute; top: 14px; left: 14px; background: #B8336A; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Neu</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+          <span style="font-size: 16px; font-weight: 500">Rosenbox „Für immer“</span>
+          <span style="font-size: 13px; color: #5F5A5D">Rote Rosen mit Pralinen</span>
+          <span style="font-size: 16px; font-weight: 600; margin-top: 4px">27,99 €</span>
+        </div>
+      </a>
+      <a class="card" href="Product.dc.html" style="text-decoration: none; color: #1E1B1D; display: flex; flex-direction: column; gap: 14px; border-radius: 20px">
+        <div class="zoomwrap" style="position: relative; border-radius: 20px">
+          <img data-picture-slot src="../assets/shirts.svg" alt="Partner-Shirts" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: #F3E6EB; display: block; object-fit: cover">
+          <span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Personalisierbar</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+          <span style="font-size: 16px; font-weight: 500">Partner-Shirts mit Initiale</span>
+          <span style="font-size: 13px; color: #5F5A5D">Schwarz &amp; Weiß, Größe S–XXL</span>
+          <span style="font-size: 16px; font-weight: 600; margin-top: 4px">21,99 €</span>
+        </div>
+      </a>
+      <a class="card" href="Product.dc.html" style="text-decoration: none; color: #1E1B1D; display: flex; flex-direction: column; gap: 14px; border-radius: 20px">
+        <div class="zoomwrap" style="position: relative; border-radius: 20px">
+          <img data-picture-slot src="../assets/woodheart.svg" alt="Holzherz mit Gravur" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: #EEEAE9; display: block; object-fit: cover">
+          <span style="position: absolute; top: 14px; left: 14px; background: #FFFFFF; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Gravur</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+          <span style="font-size: 16px; font-weight: 500">Holzherz mit Lasergravur</span>
+          <span style="font-size: 13px; color: #5F5A5D">Namen &amp; Datum, Wunschschrift</span>
+          <span style="font-size: 16px; font-weight: 600; margin-top: 4px">19,99 €</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- GIFT FINDER -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 88px 32px 0">
+    <div class="shine" style="background: #1E1B1D; color: #FFFFFF; border-radius: 28px; padding: 56px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #F2A9C6; font-weight: 600">Geschenkefinder</span>
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 42px; line-height: 1.1">Unsicher? Wir finden das passende Geschenk.</h2>
+        <p style="margin: 0; color: #C9C2C5; font-size: 16px; line-height: 1.6">Drei kurze Fragen – und du bekommst eine Auswahl, die wirklich passt.</p>
+      </div>
+      <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; color: #C9C2C5">Für wen?</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{who}}" as="w" hint-placeholder-count="4">
+              <button type="button" onClick="{{w.pick}}" style="font: inherit; font-size: 14px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}">{{w.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; color: #C9C2C5">Budget</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{budget}}" as="b" hint-placeholder-count="4">
+              <button type="button" onClick="{{b.pick}}" style="font: inherit; font-size: 14px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{b.border}}; background: {{b.bg}}; color: {{b.fg}}">{{b.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 6px">
+          <a class="btn" href="Collection.dc.html" style="background: #B8336A; color: #FFFFFF; text-decoration: none; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 15px">{{finderCta}} <span class="arr">→</span></a>
+          <span style="font-size: 13px; color: #C9C2C5">{{finderNote}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 88px 32px 0">
+    <h2 style="margin: 0 0 28px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 38px; letter-spacing: -0.01em">Geschenke für …</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+      <a class="card zoomwrap" href="Collection.dc.html" style="position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; text-decoration: none">
+        <img data-picture-slot src="../assets/cat_her.svg" alt="Geschenke für Sie" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #F3E6EB; display: block; object-fit: cover">
+        <span style="position: absolute; left: 20px; bottom: 20px; background: #FFFFFF; color: #1E1B1D; padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 15px">Für Sie →</span>
+      </a>
+      <a class="card zoomwrap" href="Collection.dc.html" style="position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; text-decoration: none">
+        <img data-picture-slot src="../assets/cat_him.svg" alt="Geschenke für Ihn" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #EEEAE9; display: block; object-fit: cover">
+        <span style="position: absolute; left: 20px; bottom: 20px; background: #FFFFFF; color: #1E1B1D; padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 15px">Für Ihn →</span>
+      </a>
+      <a class="card zoomwrap" href="Collection.dc.html" style="position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; text-decoration: none">
+        <img data-picture-slot src="../assets/cat_kids.svg" alt="Geschenke für Kinder" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #F3E6EB; display: block; object-fit: cover">
+        <span style="position: absolute; left: 20px; bottom: 20px; background: #FFFFFF; color: #1E1B1D; padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 15px">Kinder →</span>
+      </a>
+      <a class="card zoomwrap" href="Collection.dc.html" style="position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; text-decoration: none">
+        <img data-picture-slot src="../assets/cat_biz.svg" alt="Firmengeschenke" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #EEEAE9; display: block; object-fit: cover">
+        <span style="position: absolute; left: 20px; bottom: 20px; background: #FFFFFF; color: #1E1B1D; padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 15px">Firmenkunden →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW PERSONALISATION WORKS -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 88px 32px 0">
+    <div style="text-align: center; max-width: 620px; margin: 0 auto 40px">
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 38px; letter-spacing: -0.01em">So einfach wird es persönlich</h2>
+      <p style="margin: 12px 0 0; color: #5F5A5D; font-size: 16px; line-height: 1.6">Wir fertigen jedes Stück nach deinen Angaben – Gravur, Druck und Binden im eigenen Atelier.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+        <div style="background: #F7F4F3; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-family: Fraunces, serif; font-size: 40px; color: #B8336A; line-height: 1">{{s.n}}</span>
+          <span style="font-size: 18px; font-weight: 600">{{s.t}}</span>
+          <span style="font-size: 15px; color: #5F5A5D; line-height: 1.6">{{s.d}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 88px 32px 0">
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 38px; letter-spacing: -0.01em">Was unsere Kund:innen sagen</h2>
+      <span style="font-size: 14px; color: #5F5A5D">Echte Bewertungen, automatisch aus Google geladen</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+        <div style="border: 1px solid #ECE8E7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+          <span style="color: #B8336A; letter-spacing: 3px; font-size: 16px" aria-label="5 von 5 Sternen">★★★★★</span>
+          <span style="font-size: 15px; line-height: 1.6; color: #3D393B">[Bewertungstext aus Google]</span>
+          <span style="font-size: 14px; font-weight: 600">[Name]</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- USP + NEWSLETTER -->
+  <section class="rv" style="max-width: 1320px; margin: 0 auto; padding: 88px 32px 88px">
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 32px 0; border-top: 1px solid #ECE8E7; border-bottom: 1px solid #ECE8E7">
+      <sc-for list="{{usps}}" as="u" hint-placeholder-count="4">
+        <div style="display: flex; gap: 14px; align-items: center">
+          <div style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: #F9E4EC; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8336A" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
+          </div>
+          <div>
+            <div style="font-weight: 600; font-size: 15px">{{u.t}}</div>
+            <div style="font-size: 13px; color: #5F5A5D">{{u.d}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; background: #F9E4EC; border-radius: 28px; padding: 48px 56px">
+      <div style="flex: 1 1 360px">
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 34px">10 % auf deine erste Bestellung</h2>
+        <p style="margin: 10px 0 0; color: #5F5A5D; font-size: 15px">Neue Kollektionen und Erinnerungen an wichtige Anlässe – höchstens zweimal im Monat.</p>
+      </div>
+      <form style="flex: 1 1 420px; display: flex; gap: 10px; flex-wrap: wrap">
+        <label style="flex: 1 1 240px; display: flex">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden">E-Mail</span>
+          <input type="email" placeholder="Deine E-Mail-Adresse" style="flex: 1; height: 54px; border-radius: 999px; border: 1px solid #E6CDD8; padding: 0 22px; font: inherit; font-size: 15px; background: #FFFFFF">
+        </label>
+        <button class="btn" type="button" onClick="{{subscribe}}" style="height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: #B8336A; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">{{subLabel}}</button>
+      </form>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="de" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { who: 1, budget: 1, subbed: false }; }
+  renderVals() {
+    const chip = (key, list) => list.map((label, i) => {
+      const on = this.state[key] === i;
+      return { label, pick: () => this.setState({ [key]: i }), bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1E1B1D' : '#FFFFFF', border: on ? '#FFFFFF' : '#4A4447' };
+    });
+    const whoL = ['Partner:in', 'Mama', 'Freund:in', 'Kind'];
+    const budL = ['bis 20 €', '20–40 €', '40–70 €', '70 € +'];
+    return {
+      occasions: [
+        { label: 'Geburtstag', ini: 'G', bg: '#F9E4EC' }, { label: 'Jahrestag', ini: 'J', bg: '#F3EFEE' },
+        { label: 'Muttertag', ini: 'M', bg: '#F9E4EC' }, { label: 'Danke', ini: 'D', bg: '#F3EFEE' },
+        { label: 'Hochzeit', ini: 'H', bg: '#F9E4EC' }, { label: 'Geburt', ini: 'B', bg: '#F3EFEE' }
+      ],
+      who: chip('who', whoL), budget: chip('budget', budL),
+      finderCta: 'Vorschläge zeigen',
+      finderNote: 'Für ' + whoL[this.state.who] + ' · ' + budL[this.state.budget],
+      steps: [
+        { n: '01', t: 'Geschenk wählen', d: 'Blumen, Tasse, Shirt, Holz oder Box – alles lässt sich individuell gestalten.' },
+        { n: '02', t: 'Persönlich machen', d: 'Name, Foto, Schrift und Farbe auswählen. Die Live-Vorschau zeigt dir das Ergebnis.' },
+        { n: '03', t: 'Wir fertigen & liefern', d: 'Von Hand gefertigt, sorgfältig verpackt und direkt zu dir oder zum Beschenkten.' }
+      ],
+      reviews: [1, 2, 3],
+      usps: [
+        { t: 'Handgefertigt', d: 'Im eigenen Atelier' }, { t: 'Live-Vorschau', d: 'Vor dem Kauf sehen' },
+        { t: 'Sicher bezahlen', d: 'Klarna, PayPal, Karte' }, { t: 'Grußkarte gratis', d: 'Mit deiner Nachricht' }
+      ],
+      subscribe: () => this.setState({ subbed: true }),
+      subLabel: this.state.subbed ? 'Danke! ✓' : 'Anmelden'
+    };
+  }
+}
+</script>
+</body>
+</html>

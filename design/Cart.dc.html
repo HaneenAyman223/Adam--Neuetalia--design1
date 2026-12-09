@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Warenkorb</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.btn{transition:background .2s ease}
+.btn:hover{background:#9C2A59 !important;color:#FFFFFF !important}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+.kb{animation:kb 2s cubic-bezier(.2,.7,.2,1) both}.float{animation:float 5s ease-in-out infinite}.marq{animation:marq 38s linear infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}.fade{animation:fadein .45s ease both}
+.zoomwrap{overflow:hidden}.zoomwrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoomwrap:hover img,.card:hover .zoomwrap img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:translateX(-5px)}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);animation:shine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+.ic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.chip:hover .ic{transform:scale(1.1) rotate(-6deg)}button{transition:background-color .25s,color .25s,border-color .25s,transform .15s}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #1E1B1D; background: #FFFFFF">
+  <dc-import name="Header" lang="de" active="-1" count="{{count}}" hint-size="100%,150px"></dc-import>
+
+  <section style="max-width: 1320px; margin: 0 auto; padding: 40px 32px 96px">
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 44px">Warenkorb</h1>
+      <button type="button" onClick="{{toggleEmpty}}" style="font: inherit; font-size: 13px; border: 1px dashed #BDB6B8; background: #FFFFFF; border-radius: 999px; padding: 8px 14px; cursor: pointer; color: #5F5A5D">Vorschau: {{emptyToggleLabel}}</button>
+    </div>
+
+    <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+      <div class="fade" style="background: #F7F4F3; border-radius: 28px; padding: 80px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+        <div style="width: 96px; height: 96px; border-radius: 50%; background: #F9E4EC; display: flex; align-items: center; justify-content: center">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B8336A" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        </div>
+        <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 32px">Dein Warenkorb ist noch leer</h2>
+        <p style="margin: 0; color: #5F5A5D; font-size: 16px; max-width: 420px; line-height: 1.6">Lass dich von unseren Bestsellern inspirieren – oder nutze den Geschenkefinder.</p>
+        <a class="btn" href="Collection.dc.html" style="margin-top: 8px; background: #B8336A; color: #FFFFFF; text-decoration: none; padding: 15px 28px; border-radius: 999px; font-weight: 600">Weiter einkaufen</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <div style="background: #F9E4EC; border-radius: 16px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 14px; color: #5F2340">{{shipMsg}}</span>
+            <div style="height: 6px; background: #FFFFFF; border-radius: 3px"><div style="height: 6px; width: {{shipPct}}; background: #B8336A; border-radius: 3px; transition: width .6s cubic-bezier(.2,.7,.2,1)"></div></div>
+          </div>
+          <sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+            <div class="in" style="display: flex; gap: 20px; padding: 20px; border: 1px solid #ECE8E7; border-radius: 22px">
+              <img src="{{it.img}}" alt="{{it.t}}" style="width: 132px; height: 160px; flex: none; border-radius: 16px; background: {{it.bg}}; object-fit: cover; display: block">
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; justify-content: space-between; gap: 12px">
+                  <a href="Product.dc.html" style="font-size: 17px; font-weight: 600; text-decoration: none">{{it.t}}</a>
+                  <span style="font-size: 17px; font-weight: 600; white-space: nowrap">{{it.line}}</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{it.opts}}" as="o" hint-placeholder-count="3"><span style="font-size: 12px; background: #F5F3F2; border-radius: 8px; padding: 5px 9px; color: #3D393B">{{o}}</span></sc-for>
+                </div>
+                <a href="Product.dc.html" style="font-size: 13px; color: #8A2752; font-weight: 600">Personalisierung bearbeiten</a>
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center">
+                  <div style="display: flex; align-items: center; border: 1px solid #DCD6D5; border-radius: 999px; height: 44px">
+                    <button type="button" onClick="{{it.dec}}" aria-label="Weniger" style="width: 42px; height: 42px; border: 0; background: transparent; cursor: pointer; font-size: 18px; color: #1E1B1D">−</button>
+                    <span style="min-width: 20px; text-align: center; font-weight: 600">{{it.q}}</span>
+                    <button type="button" onClick="{{it.inc}}" aria-label="Mehr" style="width: 42px; height: 42px; border: 0; background: transparent; cursor: pointer; font-size: 18px; color: #1E1B1D">+</button>
+                  </div>
+                  <button type="button" onClick="{{it.remove}}" style="font: inherit; font-size: 13px; background: transparent; border: 0; color: #5F5A5D; text-decoration: underline; cursor: pointer; padding: 12px 0">Entfernen</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="margin-top: 20px">
+            <h2 style="margin: 0 0 16px; font-family: Fraunces, serif; font-weight: 400; font-size: 26px">Noch eine kleine Freude dazu?</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+              <sc-for list="{{upsell}}" as="u" hint-placeholder-count="3">
+                <div style="display: flex; gap: 12px; align-items: center; border: 1px solid #ECE8E7; border-radius: 16px; padding: 12px">
+                  <img src="{{u.img}}" alt="{{u.t}}" style="width: 64px; height: 64px; flex: none; border-radius: 12px; background: {{u.bg}}; object-fit: cover; display: block">
+                  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">{{u.t}}</span><span style="font-size: 13px; color: #5F5A5D">{{u.p}}</span></div>
+                  <button type="button" onClick="{{u.add}}" aria-label="Hinzufügen" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #DCD6D5; background: #FFFFFF; cursor: pointer; font-size: 20px; color: #B8336A">+</button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <aside style="flex: 1 1 360px; background: #F7F4F3; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 600">Zusammenfassung</h2>
+          <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #5F5A5D">Zwischensumme</span><span>{{subtotal}}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #5F5A5D">Versand</span><span>{{ship}}</span></div>
+          <sc-if value="{{codeOn}}" hint-placeholder-val="{{ false }}"><div class="fade" style="display: flex; justify-content: space-between; font-size: 15px; color: #2E7D57"><span>Rabatt WILLKOMMEN10</span><span>{{discount}}</span></div></sc-if>
+          <div style="display: flex; gap: 8px">
+            <label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Gutscheincode</span><input type="text" placeholder="Gutscheincode" value="{{codeVal}}" style="flex: 1; min-width: 0; height: 46px; border-radius: 12px; border: 1px solid #DCD6D5; padding: 0 14px; font: inherit; font-size: 14px; background: #FFFFFF"></label>
+            <button type="button" onClick="{{applyCode}}" style="height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid #1E1B1D; background: #FFFFFF; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; color: #1E1B1D">Einlösen</button>
+          </div>
+          <div style="border-top: 1px solid #E0DBDA; padding-top: 16px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 600">Gesamt</span><span style="font-size: 24px; font-weight: 600">{{total}}</span></div>
+          <span style="font-size: 12px; color: #6B6568; margin-top: -10px">inkl. MwSt.</span>
+          <a class="btn shine" href="Checkout.dc.html" style="height: 56px; display: flex; align-items: center; justify-content: center; background: #B8336A; color: #FFFFFF; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 16px">Zur Kasse</a>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <a href="Checkout.dc.html" style="height: 48px; border-radius: 999px; background: #FFC439; color: #1E1B1D; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">PayPal</a>
+            <a href="Checkout.dc.html" style="height: 48px; border-radius: 999px; background: #FFB3C7; color: #1E1B1D; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">Klarna</a>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; font-size: 13px; color: #5F5A5D">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5A5D" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            Sichere SSL-Bezahlung über Shopify Checkout
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+  </section>
+
+  <dc-import name="Footer" lang="de" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { empty: false, code: false, items: [
+      { t: 'Musik-Fototasse mit Song-Code', price: 14.99, q: 1, bg: '#F3E6EB', img: '../assets/mug.svg', opts: ['Text: Lina & Omar', 'Schrift: Script', 'Farbe: Rosé', 'Foto ✓', 'Grußkarte'] },
+      { t: 'Rosenbox „Für immer“', price: 27.99, q: 1, bg: '#EEEAE9', img: '../assets/rosebox.svg', opts: ['Rot', 'Mit Pralinen'] }
+    ] };
+  }
+  renderVals() {
+    const s = this.state;
+    const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+    const items = s.items;
+    const sub = items.reduce((a, it) => a + it.price * it.q, 0);
+    const FREE = 49;
+    const shipCost = sub >= FREE ? 0 : 4.99;
+    const disc = s.code ? sub * 0.1 : 0;
+    const upd = (i, f) => this.setState({ items: items.map((it, j) => j === i ? f(it) : it).filter((it) => it.q > 0) });
+    const UP = [{ t: 'Grußkarte Premium', price: 3.5, bg: '#F3E6EB', img: '../assets/frame.svg' }, { t: 'Pralinen 8 Stück', price: 6.99, bg: '#EEEAE9', img: '../assets/pralines.svg' }, { t: 'Mini-Teddy', price: 8.99, bg: '#F3E6EB', img: '../assets/teddy.svg' }];
+    const empty = s.empty || items.length === 0;
+    return {
+      isEmpty: empty, hasItems: !empty,
+      toggleEmpty: () => this.setState({ empty: !s.empty }),
+      emptyToggleLabel: s.empty ? 'gefüllt anzeigen' : 'leeren Warenkorb anzeigen',
+      count: empty ? 0 : items.reduce((a, it) => a + it.q, 0),
+      shipMsg: sub >= FREE ? 'Super – dein Versand ist kostenlos!' : 'Noch ' + eur(FREE - sub) + ' bis zum kostenlosen Versand [Schwelle bestätigen]',
+      shipPct: Math.min(100, Math.round(sub / FREE * 100)) + '%',
+      items: items.map((it, i) => ({ ...it, line: eur(it.price * it.q),
+        inc: () => upd(i, (x) => ({ ...x, q: x.q + 1 })), dec: () => upd(i, (x) => ({ ...x, q: x.q - 1 })), remove: () => upd(i, (x) => ({ ...x, q: 0 })) })),
+      upsell: UP.map((u) => ({ ...u, p: eur(u.price), add: () => this.setState({ items: items.concat([{ t: u.t, price: u.price, q: 1, bg: u.bg, img: u.img, opts: ['Zusatz'] }]) }) })),
+      subtotal: eur(sub), ship: shipCost ? eur(shipCost) : 'kostenlos',
+      codeOn: s.code, discount: '− ' + eur(disc), codeVal: s.code ? 'WILLKOMMEN10' : '',
+      applyCode: () => this.setState({ code: true }),
+      total: eur(sub - disc + shipCost)
+    };
+  }
+}
+</script>
+</body>
+</html>

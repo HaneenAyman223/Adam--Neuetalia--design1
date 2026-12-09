@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bestellbestätigung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E1B1D}a:hover{color:#B8336A}
+.btn:hover{background:#9C2A59 !important}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+.kb{animation:kb 2s cubic-bezier(.2,.7,.2,1) both}.float{animation:float 5s ease-in-out infinite}.marq{animation:marq 38s linear infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}.fade{animation:fadein .45s ease both}
+.zoomwrap{overflow:hidden}.zoomwrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoomwrap:hover img,.card:hover .zoomwrap img{transform:scale(1.05)}
+.arr{display:inline-block;transition:transform .3s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:translateX(-5px)}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);animation:shine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+.ic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.chip:hover .ic{transform:scale(1.1) rotate(-6deg)}button{transition:background-color .25s,color .25s,border-color .25s,transform .15s}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #1E1B1D; background: #FFFFFF">
+  <dc-import name="Header" lang="de" active="-1" count="0" hint-size="100%,150px"></dc-import>
+  <section style="max-width: 860px; margin: 0 auto; padding: 64px 32px 96px; display: flex; flex-direction: column; gap: 36px">
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+      <div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #F9E4EC; display: flex; align-items: center; justify-content: center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B8336A" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
+      </div>
+      <span style="font-size: 14px; color: #5F5A5D">Bestellung #AN-10482</span>
+      <h1 class="in d1" style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.1">Danke, Lina! Wir legen los.</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5F5A5D; max-width: 560px">Eine Bestätigung ist unterwegs an lina@example.de. Unser Team prüft jetzt deine Personalisierung und meldet sich, falls etwas unklar ist.</p>
+    </div>
+
+    <div class="in d2" style="background: #F7F4F3; border-radius: 24px; padding: 32px">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div style="height: 6px; border-radius: 3px; background: {{s.bar}}"></div>
+            <span style="font-size: 14px; font-weight: 600; color: {{s.fg}}">{{s.t}}</span>
+            <span style="font-size: 12px; color: #6B6568">{{s.d}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px">
+      <div style="flex: 1 1 320px; border: 1px solid #ECE8E7; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Deine Bestellung</h2>
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Musik-Fototasse · Lina &amp; Omar</span><span>14,99 €</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Rosenbox „Für immer“</span><span>27,99 €</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; color: #5F5A5D"><span>Versand DHL Standard</span><span>4,99 €</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; border-top: 1px solid #ECE8E7; padding-top: 14px"><span>Gesamt</span><span>47,97 €</span></div>
+      </div>
+      <div style="flex: 1 1 260px; border: 1px solid #ECE8E7; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Lieferung an</h2>
+        <span>Lina Beispiel<br>Musterstraße 12<br>10115 Berlin</span>
+        <span style="color: #5F5A5D">Bezahlt mit Kreditkarte</span>
+      </div>
+    </div>
+
+    <div style="background: #1E1B1D; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+      <div style="flex: 1 1 340px">
+        <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 26px">Konto mit einem Klick anlegen</h2>
+        <p style="margin: 8px 0 0; color: #C9C2C5; font-size: 14px; line-height: 1.6">Bestellung verfolgen, Adressen speichern und an Geburtstage erinnert werden.</p>
+      </div>
+      <a class="btn" href="Account.dc.html" style="background: #B8336A; color: #FFFFFF; text-decoration: none; padding: 15px 26px; border-radius: 999px; font-weight: 600">Konto erstellen</a>
+    </div>
+    <a href="Main.dc.html" style="align-self: center; font-weight: 600; font-size: 15px">Weiter einkaufen →</a>
+  </section>
+  <dc-import name="Footer" lang="de" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1750}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = [['Bestellt', 'Heute'], ['Wird gefertigt', 'Prüfung & Druck'], ['Versendet', 'Mit DHL-Tracking'], ['Zugestellt', 'Voraussichtlich [Datum]']];
+    return { steps: S.map(([t, d], i) => ({ t, d, bar: i === 0 ? '#B8336A' : '#E0DBDA', fg: i === 0 ? '#1E1B1D' : '#6B6568' })) };
+  }
+}
+</script>
+</body>
+</html>

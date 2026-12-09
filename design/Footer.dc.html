@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer dir="{{dir}}" style="width: 100%; background: #000000; color: #D9D4D6; font-family: {{font}}; font-size: 14px">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 18px">
+      <img src="../assets/logo.png" alt="Adam Neuetalia – Floristik &amp; Geschenke" style="width: 100%; max-width: 420px; height: auto">
+      <p style="margin: 0; line-height: 1.6; max-width: 380px; color: #B7B0B3">{{about}}</p>
+      <div style="display: flex; gap: 10px">
+        <a href="https://instagram.com" aria-label="Instagram" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>
+        </a>
+        <a href="https://facebook.com" aria-label="Facebook" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"></path></svg>
+        </a>
+        <a href="https://tiktok.com" aria-label="TikTok" style="width: 44px; height: 44px; border: 1px solid #3A3537; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5 5"></path></svg>
+        </a>
+      </div>
+    </div>
+    <sc-for list="{{cols}}" as="col" hint-placeholder-count="3">
+      <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px">
+        <div style="color: #FFFFFF; font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{col.title}}</div>
+        <sc-for list="{{col.links}}" as="l" hint-placeholder-count="4">
+          <a href="{{l.href}}" style="color: #B7B0B3; text-decoration: none">{{l.label}}</a>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 22px 32px 32px; border-top: 1px solid #262224; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; color: #8F878B">
+    <span>© 2026 Adam Neuetalia</span>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; font-family: Inter, sans-serif; font-weight: 600; font-size: 12px; color: #1E1B1D">
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Klarna</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">PayPal</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">VISA</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Mastercard</span>
+      <span style="background: #FFFFFF; border-radius: 6px; padding: 6px 10px">Apple Pay</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["de","en","ar"],"default":"de"},"$preview":{"width":1440,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ar = (this.props.lang ?? 'de') === 'ar';
+    const L = (label, href) => ({ label, href: href || 'Main.dc.html' });
+    return {
+      dir: ar ? 'rtl' : 'ltr',
+      font: ar ? "'IBM Plex Sans Arabic', Inter, sans-serif" : 'Inter, system-ui, sans-serif',
+      about: ar ? 'هدية و ورد – ورود طازجة وهدايا مخصّصة تُصنع يدويًا بحب. كل شيء من أجل ابتسامة.' : 'Hadiya & Ward – frische Blumen und personalisierte Geschenke, von Hand mit Liebe gestaltet. Alles für ein Lächeln.',
+      cols: ar ? [
+        { title: 'تسوّق', links: [L('الورود', 'Collection.dc.html'), L('هدايا مخصّصة', 'Collection.dc.html'), L('بوكسات الهدايا', 'Collection.dc.html'), L('المناسبات', 'Collection.dc.html')] },
+        { title: 'خدمة العملاء', links: [L('حسابي', 'Account.dc.html'), L('الشحن والتوصيل'), L('الإرجاع'), L('تواصل معنا')] },
+        { title: 'قانوني', links: [L('بيانات الناشر'), L('الخصوصية'), L('الشروط والأحكام')] }
+      ] : [
+        { title: 'Shop', links: [L('Blumen', 'Collection.dc.html'), L('Personalisierte Geschenke', 'Collection.dc.html'), L('Geschenkboxen', 'Collection.dc.html'), L('Anlässe', 'Collection.dc.html')] },
+        { title: 'Service', links: [L('Mein Konto', 'Account.dc.html'), L('Versand & Lieferung'), L('Rückgabe'), L('Kontakt')] },
+        { title: 'Rechtliches', links: [L('Impressum'), L('Datenschutz'), L('AGB'), L('Widerrufsrecht')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
